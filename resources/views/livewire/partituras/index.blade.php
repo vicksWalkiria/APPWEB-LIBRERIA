@@ -19,7 +19,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                             </svg>
                         </div>
-                        {{-- Ponemos el cable del buscador aquí --}}
+
                         <input type="text"
                                wire:model.live="search"
                                class="block w-full pl-10 pr-3 py-2.5 border border-gray-300 dark:border-gray-700 rounded-xl leading-5 bg-gray-50 dark:bg-gray-900 text-gray-300 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition duration-150 ease-in-out"
@@ -29,7 +29,6 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
 
-                    {{-- Aqui he cambiado para poner la variable de la bbdd --}}
                     @foreach($partituras as $partitura)
                     <div class="group relative flex flex-col bg-white dark:bg-gray-700 rounded-2xl shadow-sm hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-gray-600 overflow-hidden hover:-translate-y-2">
 
@@ -38,28 +37,27 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
                             </svg>
                             <span class="absolute top-3 right-3 px-2 py-1 bg-white/20 backdrop-blur-md text-white text-[10px] font-bold rounded-lg uppercase tracking-wider border border-white/30">
-                                {{ $partitura->instrumento }}
+                                {{ $partitura->tipo->nombre ?? 'Sin Tipo' }}
                             </span>
                         </div>
 
                         <div class="p-5 flex-1 flex flex-col">
                             <div class="mb-2">
                                 <h3 class="text-lg font-bold text-gray-900 dark:text-white leading-tight group-hover:text-indigo-500 transition-colors">
-                                    {{ $partitura->titulo }}
+                                    {{ $partitura->nombre }}
                                 </h3>
-                                <p class="text-sm text-indigo-600 dark:text-indigo-400 font-medium">{{ $partitura->autor }}</p>
+                                <p class="text-sm text-indigo-600 dark:text-indigo-400 font-medium">{{ $partitura->compositor }}</p>
                             </div>
 
                             <div class="mt-auto space-y-3">
                                 <div class="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
                                     <div class="flex items-center gap-1 bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded">
-                                        <span class="font-semibold text-gray-700 dark:text-gray-300">Ubicación:</span> {{ $partitura->ubicacion }}
+                                        <span class="font-semibold text-gray-700 dark:text-gray-300">Ubicación:</span> {{ $partitura->estante_o_caja ?? 'N/A' }}
                                     </div>
                                 </div>
 
                                 <div class="flex gap-2 pt-2 border-t border-gray-100 dark:border-gray-600">
-
-                                    <a href="{{ asset('storage/' . $partitura->archivo_path) }}" target="_blank" class="flex-1 inline-flex justify-center items-center px-4 py-2 border border-transparent text-xs font-bold rounded-xl shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all duration-200 text-center">
+                                    <a href="{{ $partitura->archivo_pdf_url }}" target="_blank" class="flex-1 inline-flex justify-center items-center px-4 py-2 border border-transparent text-xs font-bold rounded-xl shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all duration-200 text-center">
                                         Abrir PDF
                                     </a>
                                     <button class="inline-flex items-center p-2 border border-gray-300 dark:border-gray-600 rounded-xl text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-600 transition-all duration-200">

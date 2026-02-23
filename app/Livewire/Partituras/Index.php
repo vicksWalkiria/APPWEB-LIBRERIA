@@ -3,23 +3,26 @@
 namespace App\Livewire\Partituras;
 
 use Livewire\Component;
-use App\Models\Partitura;
-use Livewire\Attributes\Layout; // <--- 1. Importamos el atributo
+
+use Livewire\Attributes\Layout;
 
 class Index extends Component
 {
     public $search = '';
 
-    // 2. Le decimos qué layout usar aquí arriba
+    // decimos qué layout usar aquí arriba
     #[Layout('layouts.app')]
     public function render()
-    {
-        $partituras = Partitura::where('titulo', 'like', '%' . $this->search . '%')
-            ->orWhere('autor', 'like', '%' . $this->search . '%')
-            ->get();
+{
+    $partituras = \App\Models\Partitura::with('tipo')
+        ->where(function($query) {
+            $query->where('nombre', 'like', '%' . $this->search . '%')
+                ->orWhere('compositor', 'like', '%' . $this->search . '%');
+        })
+        ->get();
 
-        return view('livewire.partituras.index', [
-            'partituras' => $partituras
-        ]);
-    }
+    return view('livewire.partituras.index', [
+        'partituras' => $partituras
+    ]);
+}
 }
