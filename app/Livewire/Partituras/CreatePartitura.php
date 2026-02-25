@@ -13,7 +13,7 @@ class CreatePartitura extends Component
 {
     use WithFileUploads;
 
-    public $nombre, $compositor, $tipo_partitura_id, $estante_o_caja, $archivo;
+    public $nombre, $compositor, $tipo_partitura_id, $estante, $archivo;
     #[Layout('layouts.app')]
     protected $rules = [
         'nombre' => 'required|min:3',
@@ -32,7 +32,7 @@ class CreatePartitura extends Component
             'nombre' => $this->nombre,
             'compositor' => $this->compositor,
             'tipo_partitura_id' => $this->tipo_partitura_id,
-            'estante_o_caja' => $this->estante_o_caja,
+            'estante' => $this->estante,
             'archivo_pdf' => $rutaPdf,
             'user_id' => Auth::id(),
         ]);

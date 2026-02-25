@@ -27,7 +27,7 @@ class PartituraSeeder extends Seeder
             'titulo' => 'Tocata y Fuga',
             'autor' => 'Bach',
             'instrumento' => 'Órgano',
-            'ubicacion' => 'Caja 5',
+            'ubicacion' => 'Estante 5',
             'archivo_path' => 'partituras/bach.pdf',
             'user_id' => $user->id,
         ]);

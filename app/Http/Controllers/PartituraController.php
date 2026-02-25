@@ -39,7 +39,7 @@ class PartituraController extends Controller
         return response()->json($partitura->load('tipoPartitura'));
     }
 
-    // Crea una nueva partitura, validando los datos de entrada y 
+    // Crea una nueva partitura, validando los datos de entrada y
     // almacenando el PDF en el sistema de archivos.
     public function store(Request $request)
     {
@@ -51,8 +51,8 @@ class PartituraController extends Controller
         return response()->json($partitura->load('tipoPartitura'), Response::HTTP_CREATED);
     }
 
-   
-    // Actualiza una partitura existente, permitiendo cambiar su pdf y 
+
+    // Actualiza una partitura existente, permitiendo cambiar su pdf y
     // haciendo asegurar que el catálogo opcional esté sincronizado
     public function update(Request $request, Partitura $partitura)
     {
@@ -71,7 +71,7 @@ class PartituraController extends Controller
         return response()->json($partitura->fresh()->load('tipoPartitura'));
     }
 
-    
+
     // Funcion para eliminar una partitura, haciendo borrar el archivo pdf asociado en el sistema de archivos
     public function destroy(Partitura $partitura)
     {
@@ -84,7 +84,7 @@ class PartituraController extends Controller
         return response()->json(null, Response::HTTP_NO_CONTENT);
     }
 
-    
+
     //Valida los datos comunes para crear o actualizar partituras
     private function validateData(Request $request, bool $isCreate): array
     {
@@ -92,7 +92,7 @@ class PartituraController extends Controller
             'nombre' => ['required', 'string', 'max:255'],
             'compositor' => ['required', 'string', 'max:255'],
             'tipo_partitura' => ['required', 'string', Rule::in(self::TIPOS_VALIDOS)],
-            'estante_o_caja' => ['required', 'string', 'max:255'],
+            'estante' => ['required', 'string', 'max:255'],
         ];
 
         $archivoRule = $isCreate ? ['required'] : ['sometimes'];
@@ -104,7 +104,7 @@ class PartituraController extends Controller
     }
 
 
-    // funcion para garantizar que el catalogo opcional tenga el tipo solicitado 
+    // funcion para garantizar que el catalogo opcional tenga el tipo solicitado
     private function syncTipoCatalogo(string $nombre): void
     {
         TipoPartitura::firstOrCreate(['nombre' => $nombre]);

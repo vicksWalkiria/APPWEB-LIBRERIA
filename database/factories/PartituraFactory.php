@@ -20,7 +20,7 @@ class PartituraFactory extends Factory
     'nombre' => fake()->sentence(3),
     'compositor' => fake()->name(),
     'tipo_partitura_id' => \App\Models\TipoPartitura::pluck('id')->random(),
-    'estante_o_caja' => 'Estante ' . fake()->bothify('#-??'),
+    'estante' => 'Estante ' . fake()->bothify('#-??'),
     'archivo_pdf' => 'partituras/ejemplo.pdf', // Un string de prueba
     'user_id' => \App\Models\User::first()->id ?? \App\Models\User::factory(),
 ];

@@ -17,7 +17,7 @@ class Index extends Component
         ->where(function($query) {
             $query->where('nombre', 'like', '%' . $this->search . '%')
                 ->orWhere('compositor', 'like', '%' . $this->search . '%');
-                //->orWhere('estante_o_caja', 'like', '%' . $this->search . '%'); --para buscar también por estante o caja--
+                //->orWhere('estante', 'like', '%' . $this->search . '%'); --para buscar también por estante--
         })
         ->get();
 

@@ -19,7 +19,7 @@ return new class extends Migration
         // Relación profesional con la tabla de tipos
         $table->foreignId('tipo_partitura_id')->constrained('tipos_partitura');
 
-        $table->string('estante_o_caja')->nullable(); // esto lo pongo como opcional de momento
+        $table->string('estante')->nullable(); // esto lo pongo como opcional de momento
         $table->string('archivo_pdf');
 
         // Relación con el usuario que la sube

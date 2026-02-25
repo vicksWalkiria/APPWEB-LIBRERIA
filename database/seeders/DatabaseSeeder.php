@@ -43,7 +43,7 @@ class DatabaseSeeder extends Seeder
             'nombre' => 'Claro de Luna',
             'compositor' => 'Beethoven',
             'tipo_partitura_id' => $tipoSonata->id,
-            'estante_o_caja' => 'Estante A-1',
+            'estante' => 'Estante A-1',
             'archivo_pdf' => 'partituras/beethoven.pdf',
             'user_id' => $user->id,
         ]);
@@ -52,7 +52,7 @@ class DatabaseSeeder extends Seeder
             'nombre' => 'Concierto para Viola',
             'compositor' => 'Hoffmeister',
             'tipo_partitura_id' => $tipoConcierto->id,
-            'estante_o_caja' => 'Caja 5',
+            'estante' => 'Estante 5',
             'archivo_pdf' => 'partituras/hoffmeister.pdf',
             'user_id' => $user->id,
         ]);

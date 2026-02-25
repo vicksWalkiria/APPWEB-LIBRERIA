@@ -17,7 +17,7 @@ class Partitura extends Model
         'nombre',
         'compositor',
         'tipo_partitura_id',
-        'estante_o_caja',
+        'estante',
         'archivo_pdf',
         'user_id',
     ];

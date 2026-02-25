@@ -52,7 +52,7 @@
                             <div class="mt-auto space-y-3">
                                 <div class="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
                                     <div class="flex items-center gap-1 bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded">
-                                        <span class="font-semibold text-gray-700 dark:text-gray-300">Ubicación:</span> {{ $partitura->estante_o_caja ?? 'N/A' }}
+                                        <span class="font-semibold text-gray-700 dark:text-gray-300">Ubicación:</span> {{ $partitura->estante ?? 'N/A' }}
                                     </div>
                                 </div>
 
