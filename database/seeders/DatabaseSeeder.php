@@ -21,7 +21,15 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 2. Creamos los tipos de partitura
+        $jose = User::firstOrCreate(
+        ['email' => 'jose@example.com'],
+        [
+            'name' => 'jose',
+            'password' => Hash::make('password'),
+        ]
+    );
+
+        // Creamos los tipos de partitura
         $tiposNombres = [
             'Concierto',
             'Sonata',
@@ -54,7 +62,7 @@ class DatabaseSeeder extends Seeder
             'tipo_partitura_id' => $tipoConcierto->id,
             'estante' => 'Estante 5',
             'archivo_pdf' => 'partituras/hoffmeister.pdf',
-            'user_id' => $user->id,
+            'user_id' => $jose->id,
         ]);
     }
 }

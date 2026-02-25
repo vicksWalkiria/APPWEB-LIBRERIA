@@ -15,8 +15,6 @@ return new class extends Migration
         $table->id();
         $table->string('nombre');
         $table->string('compositor');
-
-        // Relación profesional con la tabla de tipos
         $table->foreignId('tipo_partitura_id')->constrained('tipos_partitura');
 
         $table->string('estante')->nullable(); // esto lo pongo como opcional de momento
