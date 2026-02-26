@@ -1,5 +1,4 @@
 <div>
-    {{-- Hemos cambiado el name a 'create-partitura-modal' para que sea único --}}
     <x-modal name="create-partitura-modal" :show="$showingModal" focusable>
         <form wire:submit.prevent="guardar" class="p-8 bg-white dark:bg-gray-800">
             <div class="flex items-center gap-4 mb-8">
@@ -18,10 +17,23 @@
                     <x-input-error :messages="$errors->get('nombre')" class="mt-2" />
                 </div>
 
-                <div>
-                    <x-input-label for="compositor" value="Compositor" class="text-xs font-bold text-gray-500 uppercase" />
-                    <x-text-input wire:model="compositor" id="compositor" class="block w-full bg-gray-50 dark:bg-gray-900 border-none rounded-xl py-3 mt-1" type="text" placeholder="Ej: Beethoven" />
-                    <x-input-error :messages="$errors->get('compositor')" class="mt-2" />
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <x-input-label for="compositor" value="Compositor" class="text-xs font-bold text-gray-500 uppercase" />
+                        <x-text-input wire:model="compositor" id="compositor" class="block w-full bg-gray-50 dark:bg-gray-900 border-none rounded-xl py-3 mt-1" type="text" placeholder="Ej: Beethoven" />
+                        <x-input-error :messages="$errors->get('compositor')" class="mt-2" />
+                    </div>
+                    <div>
+                        <x-input-label for="tipo_partitura_id" value="Tipo de Partitura" class="text-xs font-bold text-gray-500 uppercase" />
+                        <select wire:model="tipo_partitura_id" id="tipo_partitura_id" 
+                            class="block w-full bg-gray-50 dark:bg-gray-900 border-none rounded-xl py-3 mt-1 text-gray-500 focus:ring-2 focus:ring-indigo-500">
+                            <option value="">Selecciona un tipo...</option>
+                            @foreach($tipos_db as $tipo)
+                                <option value="{{ $tipo->id }}">{{ $tipo->nombre }}</option>
+                            @endforeach
+                        </select>
+                        <x-input-error :messages="$errors->get('tipo_partitura_id')" class="mt-2" />
+                    </div>
                 </div>
 
                 <div>
@@ -48,8 +60,7 @@
             </div>
 
             <div class="mt-10 flex justify-end gap-4">
-                {{-- Botón cancelar mejorado con Alpine --}}
-                <button type="button" x-on:click="$dispatch('close')" class="text-xs font-bold text-gray-400 uppercase">Cancelar</button>
+                <button type="button" x-on:click="$dispatch('close-modal', 'create-partitura-modal')" class="text-xs font-bold text-gray-400 uppercase">Cancelar</button>
                 <x-primary-button class="bg-indigo-600 px-10 py-4 rounded-2xl shadow-xl">Guardar Partitura</x-primary-button>
             </div>
         </form>
