@@ -5,7 +5,7 @@ namespace Tests\Feature\Auth;
 use App\Models\User;
 use Livewire\Volt\Volt;
 
-test('confirm password screen can be rendered', function () {
+test('la pantalla de confirmacion de contrasena se muestra', function () {
     $user = User::factory()->create();
 
     $response = $this->actingAs($user)->get('/confirm-password');
@@ -15,7 +15,7 @@ test('confirm password screen can be rendered', function () {
         ->assertStatus(200);
 });
 
-test('password can be confirmed', function () {
+test('la contrasena se puede confirmar', function () {
     $user = User::factory()->create();
 
     $this->actingAs($user);
@@ -30,7 +30,7 @@ test('password can be confirmed', function () {
         ->assertHasNoErrors();
 });
 
-test('password is not confirmed with invalid password', function () {
+test('la contrasena no se confirma con un valor invalido', function () {
     $user = User::factory()->create();
 
     $this->actingAs($user);
