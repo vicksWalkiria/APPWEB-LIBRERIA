@@ -1,26 +1,26 @@
-<div class="py-12">
-    <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-        <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
-            <div class="p-6 text-gray-900 dark:text-gray-100">
+<div class="py-4 sm:py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg sm:rounded-xl">
+            <div class="p-4 sm:p-6 text-gray-900 dark:text-gray-100">
 
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+                <div class="flex flex-col gap-4 sm:gap-6 mb-6 sm:mb-8">
                     <div>
-                        <h2 class="text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white">
+                        <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white">
                             Biblioteca de <span class="text-indigo-500">Partituras</span>
                         </h2>
-                        <div class="mt-4">
+                        <div class="mt-3 sm:mt-4">
                             <x-primary-button x-data=""
                                 x-on:click.prevent="$dispatch('open-modal', 'create-partitura-modal')"
-                                class="bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-lg">
+                                class="bg-indigo-600 hover:bg-indigo-700 rounded-lg sm:rounded-xl shadow-lg text-sm sm:text-base py-2 sm:py-2.5 px-3 sm:px-4">
                                 Nueva Partitura
                             </x-primary-button>
                         </div>
                     </div>
 
-                    <div class="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
-                        <div class="relative w-full md:w-48">
+                    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center">
+                        <div class="relative flex-1 sm:flex-none sm:w-48">
                             <select wire:model.live="filtroTipo" 
-                                class="block w-full pl-3 pr-10 py-2.5 border border-gray-300 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-900 text-gray-500 focus:ring-2 focus:ring-indigo-500 sm:text-sm transition appearance-none">
+                                class="block w-full pl-3 pr-10 py-2 sm:py-2.5 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl bg-gray-50 dark:bg-gray-900 text-gray-500 focus:ring-2 focus:ring-indigo-500 text-sm transition appearance-none">
                                 <option value="">Todos los tipos</option>
                                 <option value="Concierto">Concierto</option>
                                 <option value="Sonata">Sonata</option>
@@ -34,20 +34,34 @@
                             </div>
                         </div>
 
-                        <div class="relative w-full md:w-80">
+                        <div class="relative flex-1">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                 <svg class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                                 </svg>
                             </div>
                             <input type="text" wire:model.live="search"
-                                class="block w-full pl-10 pr-3 py-2.5 border border-gray-300 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-900 text-gray-300 placeholder-gray-500 focus:ring-2 focus:ring-indigo-500 sm:text-sm transition"
+                                class="block w-full pl-10 pr-3 py-2 sm:py-2.5 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 placeholder-gray-500 focus:ring-2 focus:ring-indigo-500 text-sm transition"
                                 placeholder="Buscar título, compositor...">
+                        </div>
+
+                        <!-- Toggle tema oscuro/claro (UI solo) -->
+                        <div class="flex items-center justify-end w-full sm:w-auto">
+                            <button id="dark-mode-toggle" type="button" aria-pressed="false" aria-label="Cambiar tema"
+                                class="inline-flex items-center gap-2 p-2 sm:p-2.5 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                                <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" class="h-4 sm:h-5 w-4 sm:w-5 hidden" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                    <path d="M10 3.5a.75.75 0 01.75-.75h0A.75.75 0 0111.5 3.5V5a.75.75 0 01-1.5 0V3.5zM10 15a5 5 0 100-10 5 5 0 000 10z" />
+                                </svg>
+                                <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" class="h-4 sm:h-5 w-4 sm:w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                    <path d="M17.293 13.293a8 8 0 11-10.586-10.586 7 7 0 0010.586 10.586z" />
+                                </svg>
+                                <span class="hidden sm:inline font-medium text-sm">Tema</span>
+                            </button>
                         </div>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
                     @foreach ($partituras as $partitura)
                         <div class="group relative flex flex-col bg-white dark:bg-gray-700 rounded-2xl shadow-sm hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-gray-600 overflow-hidden hover:-translate-y-2">
                             <div class="h-32 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center relative">
@@ -59,41 +73,43 @@
                                 </svg>
                             </div>
 
-                            <div class="p-5 flex-1 flex flex-col">
-                                <div class="mb-2">
-                                    <h3 class="text-lg font-bold text-gray-900 dark:text-white leading-tight group-hover:text-indigo-500 transition-colors">
+                            <div class="p-3 sm:p-4 lg:p-5 flex-1 flex flex-col">
+                                <div class="mb-2 sm:mb-3">
+                                    <h3 class="text-base sm:text-lg font-bold text-gray-900 dark:text-white leading-tight group-hover:text-indigo-500 transition-colors line-clamp-2">
                                         {{ $partitura->nombre }}
                                     </h3>
-                                    <p class="text-sm text-indigo-600 dark:text-indigo-400 font-medium">{{ $partitura->compositor }}</p>
+                                    <p class="text-xs sm:text-sm text-indigo-600 dark:text-indigo-400 font-medium line-clamp-1">{{ $partitura->compositor }}</p>
                                 </div>
 
-                                <div class="mt-auto space-y-3">
-                                    <div class="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
-                                        <div class="flex items-center gap-1 bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded">
+                                <div class="mt-auto space-y-2 sm:space-y-3">
+                                    <div class="flex items-center gap-2 sm:gap-3 text-xs text-gray-500 dark:text-gray-400">
+                                        <div class="flex items-center gap-1 bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-xs sm:text-xs">
                                             <span class="font-semibold text-gray-700 dark:text-gray-300">Estante:</span>
                                             {{ $partitura->estante ?? 'N/A' }}
                                         </div>
                                     </div>
 
-                                    <div class="flex gap-2 pt-2 border-t border-gray-100 dark:border-gray-600">
+                                    <div class="flex flex-col sm:flex-row gap-2 pt-2 sm:pt-3 border-t border-gray-100 dark:border-gray-600">
                                         <a href="{{ Storage::url($partitura->archivo_pdf) }}" target="_blank"
-                                            class="flex-1 inline-flex justify-center items-center px-4 py-2 text-xs font-bold rounded-xl text-white bg-indigo-600 hover:bg-indigo-700 transition-all">
-                                            Abrir PDF
+                                            class="flex-1 inline-flex justify-center items-center px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-xs font-bold rounded-lg sm:rounded-xl text-white bg-indigo-600 hover:bg-indigo-700 transition-all">
+                                            PDF
                                         </a>
                                         
-                                        <a href="{{ route('partituras.edit', $partitura) }}" 
-                                            class="inline-flex items-center p-2 border border-indigo-300 dark:border-indigo-900 rounded-xl text-indigo-600 hover:bg-indigo-50 transition-all">
-                                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <a href="{{ route('partituras.edit', $partitura) }}"
+                                            class="flex-1 sm:flex-none inline-flex justify-center sm:justify-start items-center gap-1 sm:gap-2 px-2 sm:px-3 py-1.5 sm:py-2 bg-white dark:bg-gray-800 border border-indigo-300 dark:border-indigo-900 rounded-lg sm:rounded-xl text-indigo-700 hover:bg-indigo-50 dark:hover:bg-indigo-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all text-xs sm:text-sm font-semibold">
+                                            <svg class="h-3.5 sm:h-4 w-3.5 sm:w-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                                             </svg>
+                                            <span class="hidden sm:inline">Editar</span>
                                         </a>
 
                                         <button wire:click="delete({{ $partitura->id }})"
                                             wire:confirm="¿Seguro que quieres borrar esta partitura?"
-                                            class="inline-flex items-center p-2 border border-red-300 dark:border-red-900 rounded-xl text-red-600 hover:bg-red-50 transition-all">
-                                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            class="flex-1 sm:flex-none inline-flex justify-center sm:justify-start items-center gap-1 sm:gap-2 px-2 sm:px-3 py-1.5 sm:py-2 bg-white dark:bg-gray-800 border border-red-300 dark:border-red-900 rounded-lg sm:rounded-xl text-red-700 hover:bg-red-50 dark:hover:bg-red-900 focus:outline-none focus:ring-2 focus:ring-red-500 transition-all text-xs sm:text-sm font-semibold">
+                                            <svg class="h-3.5 sm:h-4 w-3.5 sm:w-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                                             </svg>
+                                            <span class="hidden sm:inline">Eliminar</span>
                                         </button>
                                     </div>
                                 </div>
@@ -105,4 +121,37 @@
         </div>
     </div>
     @include('livewire.partituras.create-partitura')
+
+    <script>
+        (function(){
+            const btn = document.getElementById('dark-mode-toggle');
+            if(!btn) return;
+            const iconSun = document.getElementById('icon-sun');
+            const iconMoon = document.getElementById('icon-moon');
+            const darkClass = 'dark';
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const saved = localStorage.getItem('theme');
+            const root = document.documentElement;
+            const isDark = saved ? saved === 'dark' : prefersDark;
+
+            function updateIcons(dark){
+                if(iconSun) iconSun.classList.toggle('hidden', !dark);
+                if(iconMoon) iconMoon.classList.toggle('hidden', dark);
+                btn.setAttribute('aria-pressed', dark);
+            }
+
+            function apply(dark){
+                if(dark) root.classList.add(darkClass); else root.classList.remove(darkClass);
+                updateIcons(dark);
+            }
+
+            apply(isDark);
+
+            btn.addEventListener('click', function(){
+                const dark = root.classList.toggle(darkClass);
+                localStorage.setItem('theme', dark ? 'dark' : 'light');
+                updateIcons(dark);
+            });
+        })();
+    </script>
 </div>
