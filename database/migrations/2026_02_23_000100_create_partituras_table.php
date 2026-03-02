@@ -10,24 +10,22 @@ return new class extends Migration
      * Ejecuta las migraciones.
      */
     public function up(): void
-    {
-        Schema::create('partituras', function (Blueprint $table) {
-            $table->id();
-            $table->string('nombre');
-            $table->string('compositor');
-            $table->enum('tipo_partitura', [
-                'Concierto',
-                'Sonata',
-                'Viola y piano',
-                'Estudios',
-                'Técnica',
-                'Iniciación',
-            ]);
-            $table->string('estante_o_caja');
-            $table->string('archivo_pdf');
-            $table->timestamps();
-        });
-    }
+{
+    Schema::create('partituras', function (Blueprint $table) {
+        $table->id();
+        $table->string('nombre');
+        $table->string('compositor');
+        $table->foreignId('tipo_partitura_id')->constrained('tipos_partitura');
+
+        $table->string('estante')->nullable(); // esto lo pongo como opcional de momento
+        $table->string('archivo_pdf');
+
+        // Relación con el usuario que la sube
+        $table->foreignId('user_id')->constrained()->onDelete('cascade');
+
+        $table->timestamps();
+    });
+}
 
     /**
      * Revierte las migraciones.

@@ -6,8 +6,8 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    
-    // ejecuta la migración para crear la tabla tipos_partitura, 
+
+    // ejecuta la migración para crear la tabla tipos_partitura,
     // que almacenara los tipos de partituras disponibles en el sistema
     public function up(): void
     {
@@ -20,7 +20,7 @@ return new class extends Migration
 
 
     // revierte la migración eliminando la tabla tipos_partitura
-     
+
     public function down(): void
     {
         Schema::dropIfExists('tipos_partitura');

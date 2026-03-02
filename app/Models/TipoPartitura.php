@@ -13,11 +13,11 @@ class TipoPartitura extends Model
 
     protected $fillable = ['nombre'];
 
-   
+
 
     // funcion que relaciona el tipo de partitura con las partituras que lo usan
     public function partituras()
     {
-        return $this->hasMany(Partitura::class, 'tipo_partitura', 'nombre');
+        return $this->hasMany(Partitura::class, 'tipo_partitura_id', 'id');
     }
 }
