@@ -102,13 +102,14 @@
                                             </svg>
                                             <span class="hidden sm:inline">Editar</span>
                                         </a>
-
-                                        <button wire:click="delete({{ $partitura->id }})"
-                                            wire:confirm="¿Seguro que quieres borrar esta partitura?"
+                                        <button 
+                                            wire:click="confirmDelete({{ $partitura->id }})"
                                             class="flex-1 sm:flex-none inline-flex justify-center sm:justify-start items-center gap-1 sm:gap-2 px-2 sm:px-3 py-1.5 sm:py-2 bg-white dark:bg-gray-800 border border-red-300 dark:border-red-900 rounded-lg sm:rounded-xl text-red-700 hover:bg-red-50 dark:hover:bg-red-900 focus:outline-none focus:ring-2 focus:ring-red-500 transition-all text-xs sm:text-sm font-semibold">
+                                            
                                             <svg class="h-3.5 sm:h-4 w-3.5 sm:w-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                                             </svg>
+                                        
                                             <span class="hidden sm:inline">Eliminar</span>
                                         </button>
                                     </div>
