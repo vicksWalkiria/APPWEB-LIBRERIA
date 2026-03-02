@@ -12,7 +12,7 @@
     @livewireStyles
 </head>
 
-<body class="bg-gray-50 min-h-screen font-sans antialiased text-gray-800">
+<body class="min-h-screen bg-gradient-to-br from-gray-50 via-indigo-50 to-purple-50 font-sans antialiased text-gray-800">
 
     <header class="bg-white shadow-sm">
         @include('livewire.layout.navigation')
