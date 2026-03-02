@@ -15,9 +15,13 @@ class Index extends Component
 
     public $showingModal = false;
     public $search = '';
-    public $filtroTipo = ''; // Nuevo filtro
+    public $filtroTipo = '';
 
     public $nombre, $compositor, $estante, $archivo_pdf, $tipo_partitura_id;
+
+    // 🔴 NUEVO PARA EL MODAL DE CONFIRMACIÓN NO LO QUITES MARCOS
+    public $confirmingDelete = false;
+    public $partituraToDelete = null;
 
     #[Layout('layouts.app')]
     public function render()
@@ -29,7 +33,6 @@ class Index extends Component
                     ->orWhere('compositor', 'like', '%' . $this->search . '%')
                     ->orWhere('estante', 'like', '%' . $this->search . '%');
             })
-            // Lógica para filtrar por el nombre del tipo
             ->when($this->filtroTipo, function($query) {
                 $query->whereHas('tipo', function($q) {
                     $q->where('nombre', $this->filtroTipo);
@@ -40,7 +43,7 @@ class Index extends Component
 
         return view('livewire.partituras.index', [
             'partituras' => $partituras,
-            'tipos_db' => TipoPartitura::all() // Para cargar el select del modal
+            'tipos_db' => TipoPartitura::all()
         ]);
     }
 
@@ -72,12 +75,21 @@ class Index extends Component
         $this->showingModal = false;
         $this->dispatch('close-modal', 'create-partitura-modal');
         $this->reset(['nombre', 'compositor', 'estante', 'archivo_pdf', 'tipo_partitura_id']);
+
         session()->flash('message', '¡Partitura añadida con éxito!');
     }
-
-    public function delete($id)
+ 
+    // 🔴 NUEVO: abre el modal NO LO QUITES MARCOS
+    public function confirmDelete($id)
     {
-        $partitura = Partitura::where('id', $id)
+        $this->partituraToDelete = $id;
+        $this->confirmingDelete = true;
+    }
+
+    // 🔴 NUEVO: elimina realmente NO LO QUITES MARCOS
+    public function deletePartitura()
+    {
+        $partitura = Partitura::where('id', $this->partituraToDelete)
             ->where('user_id', auth()->id())
             ->firstOrFail();
 
@@ -86,6 +98,10 @@ class Index extends Component
         }
 
         $partitura->delete();
+
+        $this->confirmingDelete = false;
+        $this->partituraToDelete = null;
+
         session()->flash('message', 'Partitura eliminada correctamente.');
     }
 }
