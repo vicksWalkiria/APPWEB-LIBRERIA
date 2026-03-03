@@ -27,50 +27,51 @@ new class extends Component
                 </div>
 
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link :href="route('partituras.index')" :active="request()->routeIs('partituras.index')" wire:navigate>
-                        {{ __('Mis Partituras') }}
+                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" wire:navigate>
+                        Panel
                     </x-nav-link>
                 </div>
             </div>
 
             <div class="hidden sm:flex sm:items-center sm:ms-6">
-                @auth
-                    <x-dropdown align="right" width="48">
-                        <x-slot name="trigger">
-                            <button
-                                class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none transition ease-in-out duration-150">
-                                <div x-data="{{ json_encode(['name' => auth()->user()->name]) }}" x-text="name"></div>
-                                <div class="ms-1">
-                                    <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg"
-                                        viewBox="0 0 20 20">
-                                        <path fill-rule="evenodd"
-                                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                </div>
-                            </button>
-                        </x-slot>
+                <x-dropdown align="right" width="48">
+                    <x-slot name="trigger">
+                        <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none transition ease-in-out duration-150">
+                            {{-- Si no hay usuario, pone Invitado o un icono --}}
+                            <div x-data="{{ json_encode(['name' => auth()->user()->name ?? 'Menú']) }}" x-text="name" x-on:profile-updated.window="name = $event.detail.name"></div>
 
-                        <x-slot name="content">
+                            <div class="ms-1">
+                                <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                        </button>
+                    </x-slot>
+
+                    <x-slot name="content">
+                        @auth
                             <x-dropdown-link :href="route('profile')" wire:navigate>
-                                {{ __('Profile') }}
+                                Perfil
                             </x-dropdown-link>
 
                             <button wire:click="logout" class="w-full text-start">
                                 <x-dropdown-link>
-                                    {{ __('Log Out') }}
+                                    Cerrar sesión
                                 </x-dropdown-link>
                             </button>
-                        </x-slot>
-                    </x-dropdown>
-                @else
-                    <div class="flex gap-4">
-                        <a href="{{ route('login') }}"
-                            class="text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400">Log in</a>
-                        <a href="{{ route('register') }}"
-                            class="text-sm font-bold text-indigo-600 hover:text-indigo-500">Register</a>
-                    </div>
-                @endauth
+                        @else
+                            <x-dropdown-link :href="route('login')" wire:navigate>
+                                Iniciar sesión
+                            </x-dropdown-link>
+
+                            @if (Route::has('register'))
+                                <x-dropdown-link :href="route('register')" wire:navigate>
+                                    Registrarse
+                                </x-dropdown-link>
+                            @endif
+                        @endauth
+                    </x-slot>
+                </x-dropdown>
             </div>
 
             <div class="-me-2 flex items-center sm:hidden">
@@ -88,10 +89,11 @@ new class extends Component
         </div>
     </div>
 
+    {{-- Menú móvil --}}
     <div :class="{ 'block': open, 'hidden': !open }" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('partituras.index')" :active="request()->routeIs('partituras.index')" wire:navigate>
-                {{ __('Mis Partituras') }}
+            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" wire:navigate>
+                Panel
             </x-responsive-nav-link>
         </div>
 
@@ -104,18 +106,23 @@ new class extends Component
 
                 <div class="mt-3 space-y-1">
                     <x-responsive-nav-link :href="route('profile')" wire:navigate>
-                        {{ __('Profile') }}
+                        Perfil
                     </x-responsive-nav-link>
+
                     <button wire:click="logout" class="w-full text-start">
                         <x-responsive-nav-link>
-                            {{ __('Log Out') }}
+                            Cerrar sesión
                         </x-responsive-nav-link>
                     </button>
                 </div>
             @else
-                <div class="mt-3 space-y-1 text-center pb-4">
-                    <x-responsive-nav-link :href="route('login')">Log in</x-responsive-nav-link>
-                    <x-responsive-nav-link :href="route('register')">Register</x-responsive-nav-link>
+                <div class="mt-3 space-y-1">
+                    <x-responsive-nav-link :href="route('login')" wire:navigate>
+                        Iniciar sesión
+                    </x-responsive-nav-link>
+                    <x-responsive-nav-link :href="route('register')" wire:navigate>
+                        Registrarse
+                    </x-responsive-nav-link>
                 </div>
             @endauth
         </div>

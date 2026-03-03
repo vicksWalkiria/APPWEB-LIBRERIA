@@ -4,12 +4,22 @@ use App\Livewire\Partituras\Index;
 use Illuminate\Support\Facades\Route;
 use App\Livewire\Partituras\CreatePartitura;
 use App\Livewire\Partituras\EditPartitura;
+use App\Models\Partitura;
 
 Route::get('/', Index::class)->name('partituras.index');
 
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
+
+    //ruta para contadores
+//     Route::get('dashboard', function () {
+//     $totalPartituras = Partitura::count();
+//     $totalTipos = Partitura::distinct('tipo')->count('tipo');
+//     $ultimaActualizacion = Partitura::latest('updated_at')->value('updated_at');
+//     return view('dashboard', compact('totalPartituras', 'totalTipos', 'ultimaActualizacion'));
+// })->middleware(['auth', 'verified'])
+//     ->name('dashboard');
 
 Route::view('profile', 'profile')
     ->middleware(['auth'])
