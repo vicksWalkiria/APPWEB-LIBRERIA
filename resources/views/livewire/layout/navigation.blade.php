@@ -16,7 +16,7 @@ new class extends Component
     }
 }; ?>
 
-<nav class="sticky top-0 z-40 backdrop-blur-lg bg-white/70 border-b border-gray-200">
+<nav x-data="{ open: false }" class="sticky top-0 z-40 backdrop-blur-lg bg-white/70 border-b border-gray-200 relative">
     <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
                 <a href="{{ route('dashboard') }}">
             <x-app-logo />
@@ -79,47 +79,43 @@ new class extends Component
             </div>
 
             <div class="-me-2 flex items-center sm:hidden">
-                <button @click="open = ! open"
-                    class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 dark:text-gray-500 hover:text-gray-500 dark:hover:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-900 focus:outline-none transition duration-150 ease-in-out">
-                    <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-                        <path :class="{ 'hidden': open, 'inline-flex': !open }" class="inline-flex"
-                            stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M4 6h16M4 12h16M4 18h16" />
-                        <path :class="{ 'hidden': !open, 'inline-flex': open }" class="hidden" stroke-linecap="round"
-                            stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                <button @click="open = ! open" :aria-expanded="open.toString()" aria-controls="mobile-nav"
+                    class="inline-flex items-center justify-center p-2 rounded-md text-gray-500 hover:text-gray-700 hover:bg-gray-100 focus:outline-none transition duration-150 ease-in-out"
+                    aria-label="Abrir menú">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <circle cx="12" cy="6" r="1.25" />
+                        <circle cx="12" cy="12" r="1.25" />
+                        <circle cx="12" cy="18" r="1.25" />
                     </svg>
                 </button>
             </div>
         </div>
     </div>
 
-    <div :class="{ 'block': open, 'hidden': !open }" class="hidden sm:hidden">
-        <div class="pt-2 pb-3 space-y-1">
+    <div id="mobile-nav" x-cloak x-show="open" x-transition.origin.top
+        class="sm:hidden absolute inset-x-0 top-full bg-white shadow-lg border-t border-gray-200 z-30">
+        <div class="px-4 pt-4 pb-5 space-y-3 max-h-[70vh] overflow-y-auto">
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" wire:navigate>
                 Panel
             </x-responsive-nav-link>
-        </div>
 
-        <div class="pt-4 pb-1 border-t border-gray-200 dark:border-gray-600">
             @auth
-                <div class="px-4">
-                    <div class="font-medium text-base text-gray-800 dark:text-gray-200">{{ auth()->user()->name }}</div>
-                    <div class="font-medium text-sm text-gray-500">{{ auth()->user()->email }}</div>
+                <div class="rounded-xl border border-gray-200 p-3 bg-gray-50 space-y-1">
+                    <div class="text-sm font-semibold text-gray-800 truncate">{{ auth()->user()->name }}</div>
+                    <div class="text-xs text-gray-500 truncate">{{ auth()->user()->email }}</div>
                 </div>
 
-                <div class="mt-3 space-y-1">
-                    <x-responsive-nav-link :href="route('profile')" wire:navigate>
-                        Perfil
+                <x-responsive-nav-link :href="route('profile')" wire:navigate>
+                    Perfil
+                </x-responsive-nav-link>
+
+                <button wire:click="logout" class="w-full text-start">
+                    <x-responsive-nav-link>
+                        Cerrar sesión
                     </x-responsive-nav-link>
-
-                    <button wire:click="logout" class="w-full text-start">
-                        <x-responsive-nav-link>
-                            Cerrar sesión
-                        </x-responsive-nav-link>
-                    </button>
-                </div>
+                </button>
             @else
-                <div class="mt-3 space-y-1 text-center pb-4">
+                <div class="space-y-2">
                     <x-responsive-nav-link :href="route('login')">Log in</x-responsive-nav-link>
                     <x-responsive-nav-link :href="route('register')">Register</x-responsive-nav-link>
                 </div>
