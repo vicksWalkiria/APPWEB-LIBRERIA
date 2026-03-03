@@ -1,36 +1,37 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Librería digital de partituras musicales">
+    <title>@yield('title', 'Librería Musical')</title>
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @livewireStyles
+</head>
 
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100 dark:bg-gray-900">
-            <livewire:layout.navigation />
+<body class="min-h-screen bg-gradient-to-br from-gray-50 via-indigo-50 to-purple-50 font-sans antialiased text-gray-800">
 
-            <!-- Page Heading -->
-            @if (isset($header))
-                <header class="bg-white dark:bg-gray-800 shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endif
+    <header class="bg-white shadow-sm">
+        @include('livewire.layout.navigation')
+    </header>
 
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
-            </main>
+    <main class="max-w-7xl mx-auto px-6 py-8">
+        {{ $slot ?? '' }}
+        @yield('content')
+    </main>
+
+    <footer class="bg-white border-t mt-10">
+        <div class="max-w-7xl mx-auto px-6 py-6 text-center text-gray-600 text-sm">
+            © {{ date('Y') }} Librería Musical
         </div>
-    </body>
+    </footer>
+
+    @livewireScripts
+
+    <!-- Alpine JS -->
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</body>
 </html>
