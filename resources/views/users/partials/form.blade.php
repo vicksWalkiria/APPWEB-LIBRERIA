@@ -1,32 +1,43 @@
-<form action="#" method="POST" class="space-y-6">
+<form action="{{ $action ?? '#' }}" method="POST" class="space-y-8">
+    @csrf
+    @if(isset($method))
+        @method($method)
+    @endif
 
     <div>
-        <label class="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
-        <input type="text"
-                value="Usuario Demo"
-                class="w-full rounded-lg border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 text-sm">
+        <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Nombre <span class="text-red-500">*</span></label>
+        <input id="name" name="name" type="text"
+                value="{{ old('name', $user->name ?? '') }}"
+                autocomplete="name"
+                required
+                class="form-input">
     </div>
 
     <div>
-        <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
-        <input type="email"
-                value="usuario@email.com"
-                class="w-full rounded-lg border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 text-sm">
+        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email <span class="text-red-500">*</span></label>
+        <input id="email" name="email" type="email"
+                value="{{ old('email', $user->email ?? '') }}"
+                autocomplete="email"
+                required
+                class="form-input">
     </div>
 
     <div>
-        <label class="block text-sm font-medium text-gray-700 mb-1">Contraseña</label>
-        <input type="password"
-                placeholder="********"
-                class="w-full rounded-lg border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 text-sm">
+        <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Contraseña {{ isset($user) ? '' : ' ' }}<span class="text-red-500">*</span></label>
+        <input id="password" name="password" type="password"
+                placeholder="{{ isset($user) ? 'Dejar en blanco para conservar' : '********' }}"
+                autocomplete="new-password"
+                {{ empty($method) || strtoupper($method) !== 'PUT' ? 'required' : '' }}
+                class="form-input">
     </div>
 
     <div>
-        <label class="block text-sm font-medium text-gray-700 mb-1">Rol</label>
-        <select class="w-full rounded-lg border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 text-sm">
-            <option>Administrador</option>
-            <option>Empleado</option>
-            <option>Cliente</option>
+        <label for="role" class="block text-sm font-medium text-gray-700 mb-1">Rol <span class="text-red-500">*</span></label>
+        <select id="role" name="role" required class="form-input">
+            <option value="" disabled {{ old('role', $user->role ?? '') == '' ? 'selected' : '' }}>Selecciona un rol...</option>
+            <option {{ old('role', $user->role ?? '') == 'Administrador' ? 'selected' : '' }}>Administrador</option>
+            <option {{ old('role', $user->role ?? '') == 'Empleado' ? 'selected' : '' }}>Empleado</option>
+            <option {{ old('role', $user->role ?? '') == 'Cliente' ? 'selected' : '' }}>Cliente</option>
         </select>
     </div>
 
