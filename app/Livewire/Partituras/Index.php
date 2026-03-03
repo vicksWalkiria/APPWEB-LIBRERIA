@@ -18,23 +18,59 @@ class Index extends Component
     public $showingModal = false;
     public $search = '';
     public $filtroTipo = '';
+    public $soloFavoritas = false;
 
     public $nombre, $compositor, $estante, $archivo_pdf, $tipo_partitura_id;
+
+
+public function updatingSearch()
+{
+    $this->resetPage();
+}
+
+
+public function updatingFiltroTipo()
+{
+    $this->resetPage();
+}
+
+
+public function toggleFavorite($id)
+{
+    $partitura = Partitura::where('id', $id)
+        ->where('user_id', auth()->id())
+        ->firstOrFail();
+
+    $partitura->update([
+        'is_favorite' => !$partitura->is_favorite
+    ]);
+}
+
+public function updatingSoloFavoritas()
+{
+    $this->resetPage();
+}
 
     #[Layout('layouts.app')]
     public function render()
     {
         $query = Partitura::with('tipo')
             ->where('user_id', auth()->id())
+
             ->where(function($q) {
                 $q->where('nombre', 'like', '%' . $this->search . '%')
                     ->orWhere('compositor', 'like', '%' . $this->search . '%')
                     ->orWhere('estante', 'like', '%' . $this->search . '%');
             })
+
             ->when($this->filtroTipo, function($q) {
                 $q->whereHas('tipo', function($subQ) {
                     $subQ->where('nombre', $this->filtroTipo);
                 });
+            })
+
+            ->when($this->soloFavoritas, function($q) {
+                $q->where('is_favorite', true);
             })
             ->latest(); // Ordenamos por fecha de creación
 

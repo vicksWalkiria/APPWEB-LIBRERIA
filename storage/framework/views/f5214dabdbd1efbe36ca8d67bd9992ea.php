@@ -63,14 +63,22 @@
                                         d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                                 </svg>
                             </div>
-                            <input type="text" wire:model.live="search"
+                            <input type="text" wire:model.live.debounce.300ms="search"
                                 class="block w-full pl-10 pr-3 py-2 sm:py-2.5 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 placeholder-gray-500 focus:ring-2 focus:ring-indigo-500 text-sm transition"
                                 placeholder="Buscar título, compositor...">
                         </div>
-
-                        <!-- Toggle tema oscuro/claro (UI solo) -->
+                        <button wire:click="$set('soloFavoritas', <?php echo e(!$soloFavoritas ? 'true' : 'false'); ?>)"
+                            class="flex items-center gap-2 px-4 py-2 sm:py-2.5 rounded-lg sm:rounded-xl transition-all border <?php echo e($soloFavoritas ? 'bg-yellow-100 border-yellow-400 text-yellow-700 dark:bg-yellow-900/30 dark:border-yellow-600 dark:text-yellow-400' : 'bg-gray-50 dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-gray-500'); ?>">
+                            <svg class="w-4 h-4 <?php echo e($soloFavoritas ? 'fill-current' : ''); ?>" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.54 1.118l-3.976-2.888a1 1 0 00-1.175 0l-3.976 2.888c-.784.57-1.838-.197-1.539-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                            </svg>
+                            <span class="text-xs font-bold uppercase tracking-wider hidden md:inline">Favoritas</span>
+                        </button>
+                        <!-- Toggle tema oscuro/claro -->
                         <div class="flex items-center justify-end w-full sm:w-auto">
-                            <button id="dark-mode-toggle" type="button" aria-pressed="false" aria-label="Cambiar tema"
+                            <button id="dark-mode-toggle" wire:ignore type="button" aria-pressed="false" aria-label="Cambiar tema"
                                 class="inline-flex items-center gap-2 p-2 sm:p-2.5 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
                                 <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg"
                                     class="h-4 sm:h-5 w-4 sm:w-5 hidden" viewBox="0 0 20 20" fill="currentColor"
@@ -145,6 +153,15 @@
                                         </a>
 
                                         <div class="flex gap-2 w-full sm:w-auto">
+                                            <button wire:click="toggleFavorite(<?php echo e($partitura->id); ?>)"
+                                                class="flex-1 sm:flex-none inline-flex justify-center items-center px-3 py-2 bg-white dark:bg-gray-800 border <?php echo e($partitura->is_favorite ? 'border-yellow-400' : 'border-gray-300 dark:border-gray-700'); ?> rounded-lg transition-all">
+                                                <svg class="h-4 w-4 <?php echo e($partitura->is_favorite ? 'text-yellow-400 fill-current' : 'text-gray-400'); ?>"
+                                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        stroke-width="2"
+                                                        d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.54 1.118l-3.976-2.888a1 1 0 00-1.175 0l-3.976 2.888c-.784.57-1.838-.197-1.539-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                                                </svg>
+                                            </button>
 
                                             <a href="<?php echo e(route('partituras.edit', $partitura)); ?>"
                                                 class="flex-1 sm:flex-none inline-flex justify-center items-center gap-1.5 px-3 py-2 bg-white dark:bg-gray-800 border border-indigo-300 dark:border-indigo-900 rounded-lg text-indigo-700 hover:bg-indigo-50 dark:hover:bg-indigo-900 transition-all text-xs font-semibold">
