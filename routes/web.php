@@ -25,4 +25,17 @@ Route::get('partituras/{partitura}/edit', EditPartitura::class)
     ->middleware(['auth'])
     ->name('partituras.edit');
 
+// front-end dummy routes para gestión de usuarios (vistas solamente)
+Route::view('users', 'users.index')
+    ->middleware(['auth'])
+    ->name('users.index');
+
+Route::get('users/create', function () {
+    return view('users.create');
+})->middleware(['auth'])->name('users.create');
+
+Route::get('users/{user}/edit', function (\App\Models\User $user) {
+    return view('users.edit', compact('user'));
+})->middleware(['auth'])->name('users.edit');
+
 require __DIR__.'/auth.php';
