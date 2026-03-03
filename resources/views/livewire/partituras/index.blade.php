@@ -1,5 +1,3 @@
-
-
 <div class="py-4 sm:py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg sm:rounded-xl">
@@ -156,6 +154,9 @@
                             </div>
                         </div>
                     @endforeach
+                </div>
+                <div class="mt-6">
+                    {{ $partituras->links() }}
                 </div>
             </div>
         </div>

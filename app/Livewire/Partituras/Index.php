@@ -3,6 +3,7 @@
 namespace App\Livewire\Partituras;
 
 use Livewire\Component;
+use Livewire\WithPagination;
 use Livewire\WithFileUploads;
 use App\Models\Partitura;
 use App\Models\TipoPartitura;
@@ -11,36 +12,36 @@ use Livewire\Attributes\Layout;
 
 class Index extends Component
 {
+    use WithPagination;
     use WithFileUploads;
 
     public $showingModal = false;
     public $search = '';
-    public $filtroTipo = ''; // Nuevo filtro
+    public $filtroTipo = '';
 
     public $nombre, $compositor, $estante, $archivo_pdf, $tipo_partitura_id;
 
     #[Layout('layouts.app')]
     public function render()
     {
-        $partituras = Partitura::with('tipo')
+        $query = Partitura::with('tipo')
             ->where('user_id', auth()->id())
-            ->where(function($query) {
-                $query->where('nombre', 'like', '%' . $this->search . '%')
+            ->where(function($q) {
+                $q->where('nombre', 'like', '%' . $this->search . '%')
                     ->orWhere('compositor', 'like', '%' . $this->search . '%')
                     ->orWhere('estante', 'like', '%' . $this->search . '%');
             })
-            // Lógica para filtrar por el nombre del tipo
-            ->when($this->filtroTipo, function($query) {
-                $query->whereHas('tipo', function($q) {
-                    $q->where('nombre', $this->filtroTipo);
+            ->when($this->filtroTipo, function($q) {
+                $q->whereHas('tipo', function($subQ) {
+                    $subQ->where('nombre', $this->filtroTipo);
                 });
             })
-            ->latest()
-            ->get();
+            ->latest(); // Ordenamos por fecha de creación
+
 
         return view('livewire.partituras.index', [
-            'partituras' => $partituras,
-            'tipos_db' => TipoPartitura::all() // Para cargar el select del modal
+            'partituras' => $query->paginate(12),
+            'tipos_db' => TipoPartitura::all()
         ]);
     }
 
