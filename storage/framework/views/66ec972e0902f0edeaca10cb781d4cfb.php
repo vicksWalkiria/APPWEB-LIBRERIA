@@ -45,6 +45,7 @@ if (isset($__slots)) unset($__slots);
                 <?php echo e($slot); ?>
 
             </main>
+
         </div>
 
         <script>
@@ -60,6 +61,13 @@ if (isset($__slots)) unset($__slots);
                 }
             })();
         </script>
+
+        <script>
+    document.addEventListener('livewire:navigated', () => {
+        window.scrollTo(0, 0);
+        document.body.style.overflow = 'auto';
+    });
+</script>
     </body>
 </html>
 <?php /**PATH C:\Users\marco\Desktop\walkiriaapps\Libreria\APPWEB-LIBRERIA\resources\views/layouts/app.blade.php ENDPATH**/ ?>

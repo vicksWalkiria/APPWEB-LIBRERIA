@@ -24,6 +24,7 @@
             <main>
                 {{ $slot }}
             </main>
+
         </div>
 
         <script>
@@ -39,5 +40,12 @@
                 }
             })();
         </script>
+
+        <script>
+    document.addEventListener('livewire:navigated', () => {
+        window.scrollTo(0, 0);
+        document.body.style.overflow = 'auto';
+    });
+</script>
     </body>
 </html>

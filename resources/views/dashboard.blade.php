@@ -26,12 +26,12 @@
     </x-slot>
 
     {{-- PRUEBA --}}
-    <p class="text-white">PRUEBA: {{ $totalPartituras }}</p>
+    {{-- <p class="text-white">PRUEBA: {{ $totalPartituras }}</p>
     <script>
         console.log('Total Partituras:', {{ $totalPartituras }});
         console.log('Total Tipos de Partitura:', {{ $totalTipos }});
         console.log('Última Actualización:', 'AAAAAAAAAAAAAAAAAAAAAAA');
-    </script>
+    </script> --}}
 
     {{-- contadores --}}
 

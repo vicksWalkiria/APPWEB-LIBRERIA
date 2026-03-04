@@ -4,7 +4,8 @@ use App\Livewire\Partituras\Index;
 use Illuminate\Support\Facades\Route;
 use App\Livewire\Partituras\CreatePartitura;
 use App\Livewire\Partituras\EditPartitura;
-use App\Models\Partitura;
+// use App\Models\Partitura;
+use App\Livewire\Admin\UserManagement;
 
 Route::get('/', Index::class)->name('partituras.index');
 
@@ -24,6 +25,10 @@ Route::view('dashboard', 'dashboard')
 Route::view('profile', 'profile')
     ->middleware(['auth'])
     ->name('profile');
+    // Rutas para administración de usuarios
+    Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
+    Route::get('/usuarios', UserManagement::class)->name('admin.users');
+});
 
     //crear partitura
 Route::get('partituras/create', CreatePartitura::class)
