@@ -17,23 +17,41 @@ new class extends Component
 }; ?>
 
 <nav x-data="{ open: false }" class="sticky top-0 z-40 backdrop-blur-lg bg-white/70 border-b border-gray-200 relative">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
                 <a href="{{ route('dashboard') }}">
             <x-app-logo />
         </a>
 
         <div class="flex items-center gap-6">
+        {{-- botón de alternar tema global --}}
+        <button id="dark-mode-toggle" type="button" aria-pressed="false" aria-label="Cambiar tema"
+            class="inline-flex items-center gap-2 p-2 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+            <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 hidden" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M10 3.5a.75.75 0 01.75-.75h0A.75.75 0 0111.5 3.5V5a.75.75 0 01-1.5 0V3.5zM10 15a5 5 0 100-10 5 5 0 000 10z" />
+            </svg>
+            <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M17.293 13.293a8 8 0 11-10.586-10.586 7 7 0 0010.586 10.586z" />
+            </svg>
+        </button>
+
         <div class="flex justify-between h-16">
             <div class="flex">
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('partituras.index') }}" wire:navigate>
-                        <x-application-logo class="block h-9 w-auto fill-current text-indigo-600" />
+                        <x-application-logo class="block h-8 sm:h-9 w-auto fill-current text-indigo-600" />
                     </a>
                 </div>
 
-                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                <div class="hidden sm:flex sm:items-center sm:gap-6 sm:ml-8">
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" wire:navigate>
                         Panel
+                    </x-nav-link>
+                    {{-- nuevas secciones de navegación --}}
+                    <x-nav-link :href="route('partituras.index')" :active="request()->routeIs('partituras.*')" wire:navigate>
+                        Partituras
+                    </x-nav-link>
+                    <x-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')" wire:navigate>
+                        Usuarios
                     </x-nav-link>
                 </div>
             </div>
@@ -80,24 +98,51 @@ new class extends Component
 
             <div class="-me-2 flex items-center sm:hidden">
                 <button @click="open = ! open" :aria-expanded="open.toString()" aria-controls="mobile-nav"
-                    class="inline-flex items-center justify-center p-2 rounded-md text-gray-500 hover:text-gray-700 hover:bg-gray-100 focus:outline-none transition duration-150 ease-in-out"
+                    class="inline-flex items-center justify-center p-3 rounded-lg text-gray-600 hover:text-gray-800 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
                     aria-label="Abrir menú">
-                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <circle cx="12" cy="6" r="1.25" />
-                        <circle cx="12" cy="12" r="1.25" />
-                        <circle cx="12" cy="18" r="1.25" />
+                    <svg x-show="!open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg x-show="open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                 </button>
             </div>
         </div>
     </div>
 
-    <div id="mobile-nav" x-cloak x-show="open" x-transition.origin.top
-        class="sm:hidden absolute inset-x-0 top-full bg-white shadow-lg border-t border-gray-200 z-30">
-        <div class="px-4 pt-4 pb-5 space-y-3 max-h-[70vh] overflow-y-auto">
+    <div id="mobile-nav" x-cloak x-show="open" x-transition.opacity.origin.top.scale.95
+        class="sm:hidden absolute inset-x-2 top-full bg-white/95 rounded-b-lg shadow-lg border-t border-gray-200 z-30">
+        <div class="p-3 space-y-3 max-h-[70vh] overflow-y-auto">
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" wire:navigate>
                 Panel
             </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('partituras.index')" :active="request()->routeIs('partituras.*')" wire:navigate>
+                Partituras
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')" wire:navigate>
+                Usuarios
+            </x-responsive-nav-link>
+        </div>
+
+        <div class="pt-4 pb-1 border-t border-gray-200 dark:border-gray-600">
+            <div class="px-2 mb-3 flex items-center justify-between">
+                {{-- CAMBIO SEGURO: Nombre e Email con fallback para invitados --}}
+                <div>
+                    <div class="font-medium text-base text-gray-800 dark:text-gray-200" x-data="{{ json_encode(['name' => auth()->user()->name ?? 'Invitado']) }}" x-text="name" x-on:profile-updated.window="name = $event.detail.name"></div>
+                    <div class="font-medium text-sm text-gray-500">{{ auth()->user()->email ?? 'invitado@ejemplo.com' }}</div>
+                </div>
+                {{-- toggle tema en menu móvil --}}
+                <button id="dark-mode-toggle-mobile" type="button" aria-pressed="false" aria-label="Cambiar tema"
+                    class="inline-flex items-center gap-2 p-2 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                    <svg id="icon-sun-mobile" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 hidden" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path d="M10 3.5a.75.75 0 01.75-.75h0A.75.75 0 0111.5 3.5V5a.75.75 0 01-1.5 0V3.5zM10 15a5 5 0 100-10 5 5 0 000 10z" />
+                    </svg>
+                    <svg id="icon-moon-mobile" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path d="M17.293 13.293a8 8 0 11-10.586-10.586 7 7 0 0010.586 10.586z" />
+                    </svg>
+                </button>
+            </div>
 
             @auth
                 <div class="rounded-xl border border-gray-200 p-3 bg-gray-50 space-y-1">
