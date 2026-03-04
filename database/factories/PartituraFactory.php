@@ -16,13 +16,23 @@ class PartituraFactory extends Factory
      */
     public function definition(): array
     {
+        // Usa ids cacheados para evitar miles de consultas al generar grandes volúmenes
+        static $tipoId;
+        static $userId;
+
+        $tipoId ??= \App\Models\TipoPartitura::query()->value('id')
+            ?? \App\Models\TipoPartitura::factory()->create()->id;
+
+        $userId ??= \App\Models\User::query()->value('id')
+            ?? \App\Models\User::factory()->create()->id;
+
         return [
-    'nombre' => fake()->sentence(3),
-    'compositor' => fake()->name(),
-    'tipo_partitura_id' => \App\Models\TipoPartitura::pluck('id')->random(),
-    'estante' => 'Estante ' . fake()->bothify('#-??'),
-    'archivo_pdf' => 'partituras/ejemplo.pdf', // Un string de prueba
-    'user_id' => \App\Models\User::first()->id ?? \App\Models\User::factory(),
-];
+            'nombre' => fake()->sentence(3),
+            'compositor' => fake()->name(),
+            'tipo_partitura_id' => $tipoId,
+            'estante' => 'Estante ' . fake()->bothify('#-??'),
+            'archivo_pdf' => 'partituras/ejemplo.pdf',
+            'user_id' => $userId,
+        ];
     }
 }

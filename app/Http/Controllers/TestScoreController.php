@@ -17,7 +17,7 @@ class TestScoreController extends Controller
             'archivo_pdf' => 'required|mimes:pdf|max:2048', // Solo PDF y máximo 2MB
         ]);
 
-        // 2. LÓGICA DE MENSAJE PERSONALIZADO (Lo que hicimos de Bach)
+        // 2. LÓGICA DE MENSAJE PERSONALIZADO
         $mensajeExtra = "Partitura recibida correctamente.";
 
         if (strtolower($request->autor) == 'bach') {
