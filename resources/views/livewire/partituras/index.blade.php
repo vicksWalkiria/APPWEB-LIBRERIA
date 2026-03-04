@@ -45,19 +45,7 @@
                                 placeholder="Buscar título, compositor...">
                         </div>
 
-                        <!-- Toggle tema oscuro/claro (UI solo) -->
-                        <div class="flex items-center justify-end w-full sm:w-auto">
-                            <button id="dark-mode-toggle" type="button" aria-pressed="false" aria-label="Cambiar tema"
-                                class="inline-flex items-center gap-2 p-2 sm:p-2.5 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
-                                <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" class="h-4 sm:h-5 w-4 sm:w-5 hidden" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                                    <path d="M10 3.5a.75.75 0 01.75-.75h0A.75.75 0 0111.5 3.5V5a.75.75 0 01-1.5 0V3.5zM10 15a5 5 0 100-10 5 5 0 000 10z" />
-                                </svg>
-                                <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" class="h-4 sm:h-5 w-4 sm:w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                                    <path d="M17.293 13.293a8 8 0 11-10.586-10.586 7 7 0 0010.586 10.586z" />
-                                </svg>
-                                <span class="hidden sm:inline font-medium text-sm">Tema</span>
-                            </button>
-                        </div>
+
                     </div>
                 </div>
 
@@ -92,36 +80,5 @@
     </div>
     @include('livewire.partituras.create-partitura')
 
-    <script>
-        (function(){
-            const btn = document.getElementById('dark-mode-toggle');
-            if(!btn) return;
-            const iconSun = document.getElementById('icon-sun');
-            const iconMoon = document.getElementById('icon-moon');
-            const darkClass = 'dark';
-            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-            const saved = localStorage.getItem('theme');
-            const root = document.documentElement;
-            const isDark = saved ? saved === 'dark' : prefersDark;
 
-            function updateIcons(dark){
-                if(iconSun) iconSun.classList.toggle('hidden', !dark);
-                if(iconMoon) iconMoon.classList.toggle('hidden', dark);
-                btn.setAttribute('aria-pressed', dark);
-            }
-
-            function apply(dark){
-                if(dark) root.classList.add(darkClass); else root.classList.remove(darkClass);
-                updateIcons(dark);
-            }
-
-            apply(isDark);
-
-            btn.addEventListener('click', function(){
-                const dark = root.classList.toggle(darkClass);
-                localStorage.setItem('theme', dark ? 'dark' : 'light');
-                updateIcons(dark);
-            });
-        })();
-    </script>
 </div>
