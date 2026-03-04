@@ -18,7 +18,7 @@ test('archivo_pdf_url devuelve null si no hay archivo', function () {
         'compositor' => 'Autor',
         'tipo_partitura_id' => $tipo->id,
         'estante' => 'A-1',
-        'archivo_pdf' => null,
+        'archivo_pdf' => '',
         'user_id' => $user->id,
     ]);
 
