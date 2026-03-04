@@ -61,44 +61,31 @@
                                 placeholder="Buscar título, compositor...">
                         </div>
 
-                        <!-- Toggle tema oscuro/claro (UI solo) -->
-                        <div class="flex items-center justify-end w-full sm:w-auto">
-                            <button id="dark-mode-toggle" type="button" aria-pressed="false" aria-label="Cambiar tema"
-                                class="inline-flex items-center gap-2 p-2 sm:p-2.5 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
-                                <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" class="h-4 sm:h-5 w-4 sm:w-5 hidden" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                                    <path d="M10 3.5a.75.75 0 01.75-.75h0A.75.75 0 0111.5 3.5V5a.75.75 0 01-1.5 0V3.5zM10 15a5 5 0 100-10 5 5 0 000 10z" />
-                                </svg>
-                                <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" class="h-4 sm:h-5 w-4 sm:w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                                    <path d="M17.293 13.293a8 8 0 11-10.586-10.586 7 7 0 0010.586 10.586z" />
-                                </svg>
-                                <span class="hidden sm:inline font-medium text-sm">Tema</span>
-                            </button>
-                        </div>
+
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
                     <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__currentLoopData = $partituras; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $partitura): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                         <div class="group relative flex flex-col bg-white/70 dark:bg-gray-800/70 backdrop-blur-lg rounded-2xl shadow-lg border border-gray-200 dark:border-gray-600 overflow-hidden hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
-    <div class="h-32 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center relative">
-        <span class="absolute top-3 right-3 px-2 py-1 bg-white/20 backdrop-blur-md text-white text-[10px] font-bold rounded-lg uppercase tracking-wider border border-white/30">
-            <?php echo e($partitura->tipo->nombre ?? 'Sin Tipo'); ?>
+                            <div class="h-32 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center relative">
+                                <span class="absolute top-3 right-3 px-2 py-1 bg-white/20 backdrop-blur-md text-white text-[10px] font-bold rounded-lg uppercase tracking-wider border border-white/30">
+                                    <?php echo e($partitura->tipo->nombre ?? 'Sin Tipo'); ?>
 
-        </span>
-        <svg class="w-12 h-12 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
-        </svg>
-    </div>
+                                </span>
+                                <svg class="w-12 h-12 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                                </svg>
+                            </div>
 
-    <div class="p-4 flex-1 flex flex-col">
-        <h3 class="text-lg font-semibold text-gray-900 dark:text-white line-clamp-2"><?php echo e($partitura->nombre); ?></h3>
-        <p class="text-sm text-gray-600 dark:text-gray-300 mt-1"><?php echo e($partitura->compositor); ?></p>
+                            <div class="p-4 flex-1 flex flex-col">
+                                <h3 class="text-lg font-semibold text-gray-900 dark:text-white line-clamp-2"><?php echo e($partitura->nombre); ?></h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-300 mt-1"><?php echo e($partitura->compositor); ?></p>
 
-        <div class="mt-auto flex gap-2 pt-3 border-t border-gray-100 dark:border-gray-600">
-            <a href="<?php echo e(Storage::url($partitura->archivo_pdf)); ?>" class="flex-1 text-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 rounded-lg transition">PDF</a>
-            <a href="<?php echo e(route('partituras.edit', $partitura)); ?>" class="flex-1 text-center border border-indigo-300 dark:border-indigo-900 rounded-lg text-indigo-700 hover:bg-indigo-50 dark:hover:bg-indigo-900 font-semibold py-2 transition">Editar</a>
-            <button wire:click="confirmDelete(<?php echo e($partitura->id); ?>)" class="flex-1 text-center border border-red-300 dark:border-red-900 rounded-lg text-red-700 hover:bg-red-50 dark:hover:bg-red-900 font-semibold py-2 transition">Eliminar</button>
-                                    </div>
+                                <div class="mt-auto flex gap-2 pt-3 border-t border-gray-100 dark:border-gray-600">
+                                    <a href="<?php echo e(Storage::url($partitura->archivo_pdf)); ?>" class="flex-1 text-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 rounded-lg transition">PDF</a>
+                                    <a href="<?php echo e(route('partituras.edit', $partitura)); ?>" class="flex-1 text-center border border-indigo-300 dark:border-indigo-900 rounded-lg text-indigo-700 hover:bg-indigo-50 dark:hover:bg-indigo-900 font-semibold py-2 transition">Editar</a>
+                                    <button wire:click="confirmDelete(<?php echo e($partitura->id); ?>)" class="flex-1 text-center border border-red-300 dark:border-red-900 rounded-lg text-red-700 hover:bg-red-50 dark:hover:bg-red-900 font-semibold py-2 transition">Eliminar</button>
                                 </div>
                             </div>
                         </div>
@@ -109,36 +96,5 @@
     </div>
     <?php echo $__env->make('livewire.partituras.create-partitura', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 
-    <script>
-        (function(){
-            const btn = document.getElementById('dark-mode-toggle');
-            if(!btn) return;
-            const iconSun = document.getElementById('icon-sun');
-            const iconMoon = document.getElementById('icon-moon');
-            const darkClass = 'dark';
-            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-            const saved = localStorage.getItem('theme');
-            const root = document.documentElement;
-            const isDark = saved ? saved === 'dark' : prefersDark;
 
-            function updateIcons(dark){
-                if(iconSun) iconSun.classList.toggle('hidden', !dark);
-                if(iconMoon) iconMoon.classList.toggle('hidden', dark);
-                btn.setAttribute('aria-pressed', dark);
-            }
-
-            function apply(dark){
-                if(dark) root.classList.add(darkClass); else root.classList.remove(darkClass);
-                updateIcons(dark);
-            }
-
-            apply(isDark);
-
-            btn.addEventListener('click', function(){
-                const dark = root.classList.toggle(darkClass);
-                localStorage.setItem('theme', dark ? 'dark' : 'light');
-                updateIcons(dark);
-            });
-        })();
-    </script>
 </div><?php /**PATH C:\Users\YAHIA EL HAIDADI\Documents\practicas\Proyectos\APPWEB-LIBRERIA\resources\views\livewire\partituras\index.blade.php ENDPATH**/ ?>

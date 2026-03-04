@@ -23,14 +23,14 @@
                 <div>
                     <?php if (isset($component)) { $__componentOriginale3da9d84bb64e4bc2eeebaafabfb2581 = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginale3da9d84bb64e4bc2eeebaafabfb2581 = $attributes; } ?>
-<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.input-label','data' => ['for' => 'nombre','value' => 'Título de la obra','class' => 'text-xs font-bold text-gray-500 uppercase']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.input-label','data' => ['for' => 'nombre','value' => 'Título de la obra *','class' => 'text-xs font-bold text-gray-500 uppercase']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
 <?php $component->withName('input-label'); ?>
 <?php if ($component->shouldRender()): ?>
 <?php $__env->startComponent($component->resolveView(), $component->data()); ?>
 <?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
 <?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
 <?php endif; ?>
-<?php $component->withAttributes(['for' => 'nombre','value' => 'Título de la obra','class' => 'text-xs font-bold text-gray-500 uppercase']); ?>
+<?php $component->withAttributes(['for' => 'nombre','value' => 'Título de la obra *','class' => 'text-xs font-bold text-gray-500 uppercase']); ?>
 <?php echo $__env->renderComponent(); ?>
 <?php endif; ?>
 <?php if (isset($__attributesOriginale3da9d84bb64e4bc2eeebaafabfb2581)): ?>
@@ -43,14 +43,14 @@
 <?php endif; ?>
                     <?php if (isset($component)) { $__componentOriginal18c21970322f9e5c938bc954620c12bb = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginal18c21970322f9e5c938bc954620c12bb = $attributes; } ?>
-<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.text-input','data' => ['wire:model' => 'nombre','id' => 'nombre','class' => 'block w-full bg-gray-50 dark:bg-gray-900 border-none rounded-lg sm:rounded-xl py-2 sm:py-3 mt-1 text-sm sm:text-base','type' => 'text','placeholder' => 'Ej: Claro de Luna']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.text-input','data' => ['wire:model' => 'nombre','id' => 'nombre','class' => 'form-input mt-1','type' => 'text','placeholder' => 'Ej: Claro de Luna']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
 <?php $component->withName('text-input'); ?>
 <?php if ($component->shouldRender()): ?>
 <?php $__env->startComponent($component->resolveView(), $component->data()); ?>
 <?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
 <?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
 <?php endif; ?>
-<?php $component->withAttributes(['wire:model' => 'nombre','id' => 'nombre','class' => 'block w-full bg-gray-50 dark:bg-gray-900 border-none rounded-lg sm:rounded-xl py-2 sm:py-3 mt-1 text-sm sm:text-base','type' => 'text','placeholder' => 'Ej: Claro de Luna']); ?>
+<?php $component->withAttributes(['wire:model' => 'nombre','id' => 'nombre','class' => 'form-input mt-1','type' => 'text','placeholder' => 'Ej: Claro de Luna']); ?>
 <?php echo $__env->renderComponent(); ?>
 <?php endif; ?>
 <?php if (isset($__attributesOriginal18c21970322f9e5c938bc954620c12bb)): ?>
@@ -87,14 +87,14 @@
                     <div>
                         <?php if (isset($component)) { $__componentOriginale3da9d84bb64e4bc2eeebaafabfb2581 = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginale3da9d84bb64e4bc2eeebaafabfb2581 = $attributes; } ?>
-<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.input-label','data' => ['for' => 'compositor','value' => 'Compositor','class' => 'text-xs font-bold text-gray-500 uppercase']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.input-label','data' => ['for' => 'compositor','value' => 'Compositor *','class' => 'text-xs font-bold text-gray-500 uppercase']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
 <?php $component->withName('input-label'); ?>
 <?php if ($component->shouldRender()): ?>
 <?php $__env->startComponent($component->resolveView(), $component->data()); ?>
 <?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
 <?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
 <?php endif; ?>
-<?php $component->withAttributes(['for' => 'compositor','value' => 'Compositor','class' => 'text-xs font-bold text-gray-500 uppercase']); ?>
+<?php $component->withAttributes(['for' => 'compositor','value' => 'Compositor *','class' => 'text-xs font-bold text-gray-500 uppercase']); ?>
 <?php echo $__env->renderComponent(); ?>
 <?php endif; ?>
 <?php if (isset($__attributesOriginale3da9d84bb64e4bc2eeebaafabfb2581)): ?>
@@ -107,14 +107,14 @@
 <?php endif; ?>
                         <?php if (isset($component)) { $__componentOriginal18c21970322f9e5c938bc954620c12bb = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginal18c21970322f9e5c938bc954620c12bb = $attributes; } ?>
-<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.text-input','data' => ['wire:model' => 'compositor','id' => 'compositor','class' => 'block w-full bg-gray-50 dark:bg-gray-900 border-none rounded-lg sm:rounded-xl py-2 sm:py-3 mt-1 text-sm sm:text-base','type' => 'text','placeholder' => 'Ej: Beethoven']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.text-input','data' => ['wire:model' => 'compositor','id' => 'compositor','class' => 'form-input mt-1','type' => 'text','placeholder' => 'Ej: Beethoven']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
 <?php $component->withName('text-input'); ?>
 <?php if ($component->shouldRender()): ?>
 <?php $__env->startComponent($component->resolveView(), $component->data()); ?>
 <?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
 <?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
 <?php endif; ?>
-<?php $component->withAttributes(['wire:model' => 'compositor','id' => 'compositor','class' => 'block w-full bg-gray-50 dark:bg-gray-900 border-none rounded-lg sm:rounded-xl py-2 sm:py-3 mt-1 text-sm sm:text-base','type' => 'text','placeholder' => 'Ej: Beethoven']); ?>
+<?php $component->withAttributes(['wire:model' => 'compositor','id' => 'compositor','class' => 'form-input mt-1','type' => 'text','placeholder' => 'Ej: Beethoven']); ?>
 <?php echo $__env->renderComponent(); ?>
 <?php endif; ?>
 <?php if (isset($__attributesOriginal18c21970322f9e5c938bc954620c12bb)): ?>
@@ -149,14 +149,14 @@
                     <div>
                         <?php if (isset($component)) { $__componentOriginale3da9d84bb64e4bc2eeebaafabfb2581 = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginale3da9d84bb64e4bc2eeebaafabfb2581 = $attributes; } ?>
-<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.input-label','data' => ['for' => 'tipo_partitura_id','value' => 'Tipo de Partitura','class' => 'text-xs font-bold text-gray-500 uppercase']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.input-label','data' => ['for' => 'tipo_partitura_id','value' => 'Tipo de Partitura *','class' => 'text-xs font-bold text-gray-500 uppercase']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
 <?php $component->withName('input-label'); ?>
 <?php if ($component->shouldRender()): ?>
 <?php $__env->startComponent($component->resolveView(), $component->data()); ?>
 <?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
 <?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
 <?php endif; ?>
-<?php $component->withAttributes(['for' => 'tipo_partitura_id','value' => 'Tipo de Partitura','class' => 'text-xs font-bold text-gray-500 uppercase']); ?>
+<?php $component->withAttributes(['for' => 'tipo_partitura_id','value' => 'Tipo de Partitura *','class' => 'text-xs font-bold text-gray-500 uppercase']); ?>
 <?php echo $__env->renderComponent(); ?>
 <?php endif; ?>
 <?php if (isset($__attributesOriginale3da9d84bb64e4bc2eeebaafabfb2581)): ?>
@@ -168,7 +168,8 @@
 <?php unset($__componentOriginale3da9d84bb64e4bc2eeebaafabfb2581); ?>
 <?php endif; ?>
                         <select wire:model="tipo_partitura_id" id="tipo_partitura_id" 
-                            class="block w-full bg-gray-50 dark:bg-gray-900 border-none rounded-lg sm:rounded-xl py-2 sm:py-3 mt-1 text-xs sm:text-sm text-gray-500 focus:ring-2 focus:ring-indigo-500">
+                            class="form-input mt-1">
+
                             <option value="">Selecciona un tipo...</option>
                             <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__currentLoopData = $tipos_db; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $tipo): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                                 <option value="<?php echo e($tipo->id); ?>"><?php echo e($tipo->nombre); ?></option>
@@ -220,14 +221,14 @@
 <?php endif; ?>
                     <?php if (isset($component)) { $__componentOriginal18c21970322f9e5c938bc954620c12bb = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginal18c21970322f9e5c938bc954620c12bb = $attributes; } ?>
-<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.text-input','data' => ['wire:model' => 'estante','id' => 'estante','class' => 'block w-full bg-gray-50 dark:bg-gray-900 border-none rounded-lg sm:rounded-xl py-2 sm:py-3 mt-1 text-sm sm:text-base','type' => 'text','placeholder' => 'Ej: A-12']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.text-input','data' => ['wire:model' => 'estante','id' => 'estante','class' => 'form-input mt-1','type' => 'text','placeholder' => 'Ej: A-12']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
 <?php $component->withName('text-input'); ?>
 <?php if ($component->shouldRender()): ?>
 <?php $__env->startComponent($component->resolveView(), $component->data()); ?>
 <?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
 <?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
 <?php endif; ?>
-<?php $component->withAttributes(['wire:model' => 'estante','id' => 'estante','class' => 'block w-full bg-gray-50 dark:bg-gray-900 border-none rounded-lg sm:rounded-xl py-2 sm:py-3 mt-1 text-sm sm:text-base','type' => 'text','placeholder' => 'Ej: A-12']); ?>
+<?php $component->withAttributes(['wire:model' => 'estante','id' => 'estante','class' => 'form-input mt-1','type' => 'text','placeholder' => 'Ej: A-12']); ?>
 <?php echo $__env->renderComponent(); ?>
 <?php endif; ?>
 <?php if (isset($__attributesOriginal18c21970322f9e5c938bc954620c12bb)): ?>

@@ -52,7 +52,9 @@ test('el menu de navegacion se muestra', function () {
 
     $response
         ->assertOk()
-        ->assertSeeVolt('layout.navigation');
+        ->assertSee('Librería Musical')
+        ->assertSee('Panel')
+        ->assertSee('Cerrar sesión');
 });
 
 test('los usuarios pueden cerrar sesion', function () {
@@ -60,12 +62,7 @@ test('los usuarios pueden cerrar sesion', function () {
 
     $this->actingAs($user);
 
-    $component = Volt::test('layout.navigation');
-
-    $component->call('logout');
-
-    $component
-        ->assertHasNoErrors()
+    $this->post('/logout')
         ->assertRedirect('/');
 
     $this->assertGuest();

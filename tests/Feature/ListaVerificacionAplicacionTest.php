@@ -92,7 +92,6 @@ test('index filtra por texto y tipo', function () {
     Livewire::test(Index::class)
         ->set('search', 'Suite')
         ->set('filtroTipo', 'Suite')
-        ->call('render')
         ->assertViewHas('partituras', function ($partituras) {
             return $partituras->count() === 1
                 && $partituras->first()->nombre === 'Suite en Do';
@@ -133,8 +132,8 @@ test('create component valida campos obligatorios', function () {
     $this->actingAs($user);
 
     Livewire::test(CreatePartitura::class)
-        ->call('save')
-        ->assertHasErrors(['nombre', 'compositor', 'tipo_partitura_id', 'archivo']);
+    ->call('guardar')
+    ->assertHasErrors(['nombre', 'compositor', 'tipo_partitura_id', 'archivo_pdf']);
 });
 
 test('create component guarda partitura y sube pdf', function () {
@@ -150,8 +149,8 @@ test('create component guarda partitura y sube pdf', function () {
         ->set('compositor', 'Autora')
         ->set('tipo_partitura_id', $tipo->id)
         ->set('estante', 'D-4')
-        ->set('archivo', $pdf)
-        ->call('save')
+        ->set('archivo_pdf', $pdf)
+        ->call('guardar')
         ->assertRedirect(route('partituras.index'));
 
     $partitura = Partitura::where('nombre', 'Nueva Obra')->first();

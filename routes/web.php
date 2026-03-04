@@ -4,6 +4,7 @@ use App\Livewire\Partituras\Index;
 use Illuminate\Support\Facades\Route;
 use App\Livewire\Partituras\CreatePartitura;
 use App\Livewire\Partituras\EditPartitura;
+use Illuminate\Support\Facades\Auth;
 
 Route::get('/', Index::class)->name('partituras.index');
 
@@ -14,6 +15,14 @@ Route::view('dashboard', 'dashboard')
 Route::view('profile', 'profile')
     ->middleware(['auth'])
     ->name('profile');
+
+Route::post('logout', function () {
+    Auth::guard('web')->logout();
+    request()->session()->invalidate();
+    request()->session()->regenerateToken();
+
+    return redirect('/');
+})->middleware('auth')->name('logout');
 
     //crear partitura
 Route::get('partituras/create', CreatePartitura::class)

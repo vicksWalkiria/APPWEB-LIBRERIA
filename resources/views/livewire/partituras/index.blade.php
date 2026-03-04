@@ -52,24 +52,23 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
                     @foreach ($partituras as $partitura)
                         <div class="group relative flex flex-col bg-white/70 dark:bg-gray-800/70 backdrop-blur-lg rounded-2xl shadow-lg border border-gray-200 dark:border-gray-600 overflow-hidden hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
-    <div class="h-32 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center relative">
-        <span class="absolute top-3 right-3 px-2 py-1 bg-white/20 backdrop-blur-md text-white text-[10px] font-bold rounded-lg uppercase tracking-wider border border-white/30">
-            {{ $partitura->tipo->nombre ?? 'Sin Tipo' }}
-        </span>
-        <svg class="w-12 h-12 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
-        </svg>
-    </div>
+                            <div class="h-32 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center relative">
+                                <span class="absolute top-3 right-3 px-2 py-1 bg-white/20 backdrop-blur-md text-white text-[10px] font-bold rounded-lg uppercase tracking-wider border border-white/30">
+                                    {{ $partitura->tipo->nombre ?? 'Sin Tipo' }}
+                                </span>
+                                <svg class="w-12 h-12 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                                </svg>
+                            </div>
 
-    <div class="p-4 flex-1 flex flex-col">
-        <h3 class="text-lg font-semibold text-gray-900 dark:text-white line-clamp-2">{{ $partitura->nombre }}</h3>
-        <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">{{ $partitura->compositor }}</p>
+                            <div class="p-4 flex-1 flex flex-col">
+                                <h3 class="text-lg font-semibold text-gray-900 dark:text-white line-clamp-2">{{ $partitura->nombre }}</h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">{{ $partitura->compositor }}</p>
 
-        <div class="mt-auto flex gap-2 pt-3 border-t border-gray-100 dark:border-gray-600">
-            <a href="{{ Storage::url($partitura->archivo_pdf) }}" class="flex-1 text-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 rounded-lg transition">PDF</a>
-            <a href="{{ route('partituras.edit', $partitura) }}" class="flex-1 text-center border border-indigo-300 dark:border-indigo-900 rounded-lg text-indigo-700 hover:bg-indigo-50 dark:hover:bg-indigo-900 font-semibold py-2 transition">Editar</a>
-            <button wire:click="confirmDelete({{ $partitura->id }})" class="flex-1 text-center border border-red-300 dark:border-red-900 rounded-lg text-red-700 hover:bg-red-50 dark:hover:bg-red-900 font-semibold py-2 transition">Eliminar</button>
-                                    </div>
+                                <div class="mt-auto flex gap-2 pt-3 border-t border-gray-100 dark:border-gray-600">
+                                    <a href="{{ Storage::url($partitura->archivo_pdf) }}" class="flex-1 text-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 rounded-lg transition">PDF</a>
+                                    <a href="{{ route('partituras.edit', $partitura) }}" class="flex-1 text-center border border-indigo-300 dark:border-indigo-900 rounded-lg text-indigo-700 hover:bg-indigo-50 dark:hover:bg-indigo-900 font-semibold py-2 transition">Editar</a>
+                                    <button wire:click="confirmDelete({{ $partitura->id }})" class="flex-1 text-center border border-red-300 dark:border-red-900 rounded-lg text-red-700 hover:bg-red-50 dark:hover:bg-red-900 font-semibold py-2 transition">Eliminar</button>
                                 </div>
                             </div>
                         </div>
