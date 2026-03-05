@@ -15,7 +15,7 @@ class PartituraCargaSeeder extends Seeder
         $tipo = TipoPartitura::firstOrCreate(['nombre' => 'Carga']);
 
         Partitura::factory()
-            ->count(1000) 
+            ->count(10000) 
             ->create([
                 'user_id' => $user->id,
                 'tipo_partitura_id' => $tipo->id,
