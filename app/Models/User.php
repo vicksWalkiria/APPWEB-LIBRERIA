@@ -17,7 +17,12 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'is_admin',
     ];
+
+    public function isAdmin(): bool{
+        return (bool) $this->is_admin;
+    }
 
     protected $hidden = [
         'password',
@@ -29,6 +34,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_admin' => 'boolean',
         ];
     }
 }

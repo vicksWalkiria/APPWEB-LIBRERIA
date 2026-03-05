@@ -4,33 +4,29 @@
             <div class="p-4 sm:p-6 text-gray-900 dark:text-gray-100">
 
                 <div class="flex flex-col gap-4 sm:gap-6 mb-6 sm:mb-8">
-                    <div>
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                         <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white">
                             Biblioteca de <span class="text-indigo-500">Partituras</span>
                         </h2>
-                        <div class="mt-3 sm:mt-4">
-                            <x-primary-button x-data=""
-                                x-on:click.prevent="$dispatch('open-modal', 'create-partitura-modal')"
-                                class="bg-indigo-600 hover:bg-indigo-700 rounded-lg sm:rounded-xl shadow-lg text-sm sm:text-base py-2 sm:py-2.5 px-3 sm:px-4">
-                                Nueva Partitura
-                            </x-primary-button>
-                        </div>
+                        <x-primary-button x-data="" x-on:click.prevent="$dispatch('open-modal', 'create-partitura-modal')"
+                            class="bg-indigo-600 hover:bg-indigo-700 rounded-lg sm:rounded-xl shadow-lg text-sm sm:text-base py-2 sm:py-2.5 px-3 sm:px-4">
+                            Nueva Partitura
+                        </x-primary-button>
                     </div>
 
                     <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center">
-                        <div class="relative flex-1 sm:flex-none sm:w-48">
-                            <select wire:model.live="filtroTipo" 
-                                class="block w-full pl-3 pr-10 py-2 sm:py-2.5 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl bg-gray-50 dark:bg-gray-900 text-gray-500 focus:ring-2 focus:ring-indigo-500 text-sm transition appearance-none">
+                        <div class="relative flex-1 sm:flex-none sm:w-56">
+                            <select wire:model.live="filtroTipo"
+                                class="block w-full pl-3 pr-10 py-2 sm:py-2.5 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl bg-gray-50 dark:bg-gray-900 text-gray-600 dark:text-gray-200 focus:ring-2 focus:ring-indigo-500 text-sm transition appearance-none">
                                 <option value="">Todos los tipos</option>
-                                <option value="Concierto">Concierto</option>
-                                <option value="Sonata">Sonata</option>
-                                <option value="Viola y piano">Viola y piano</option>
-                                <option value="Estudios">Estudios</option>
-                                <option value="Técnica">Técnica</option>
-                                <option value="Iniciación">Iniciación</option>
+                                @foreach($tipos_db as $tipo)
+                                    <option value="{{ $tipo->nombre }}">{{ $tipo->nombre }}</option>
+                                @endforeach
                             </select>
                             <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-400">
-                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
                             </div>
                         </div>
 
@@ -40,18 +36,25 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                                 </svg>
                             </div>
-                            <input type="text" wire:model.live="search"
+                            <input type="text" wire:model.live.debounce.300ms="search"
                                 class="block w-full pl-10 pr-3 py-2 sm:py-2.5 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 placeholder-gray-500 focus:ring-2 focus:ring-indigo-500 text-sm transition"
                                 placeholder="Buscar título, compositor...">
                         </div>
 
-
+                        <button wire:click="$set('soloFavoritas', {{ $soloFavoritas ? 'false' : 'true' }})"
+                            class="flex items-center gap-2 px-4 py-2 sm:py-2.5 rounded-lg sm:rounded-xl transition-all border {{ $soloFavoritas ? 'bg-yellow-100 border-yellow-400 text-yellow-700 dark:bg-yellow-900/30 dark:border-yellow-600 dark:text-yellow-400' : 'bg-gray-50 dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-gray-500' }}">
+                            <svg class="w-4 h-4 {{ $soloFavoritas ? 'fill-current' : '' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.54 1.118l-3.976-2.888a1 1 0 00-1.175 0l-3.976 2.888c-.784.57-1.838-.197-1.539-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                            </svg>
+                            <span class="text-xs font-bold uppercase tracking-wider hidden md:inline">Favoritas</span>
+                        </button>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
                     @foreach ($partituras as $partitura)
-                        <div class="group relative flex flex-col bg-white/70 dark:bg-gray-800/70 backdrop-blur-lg rounded-2xl shadow-lg border border-gray-200 dark:border-gray-600 overflow-hidden hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+                        <div class="group relative flex flex-col bg-white dark:bg-gray-700 rounded-2xl shadow-sm hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-gray-600 overflow-hidden hover:-translate-y-2">
                             <div class="h-32 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center relative">
                                 <span class="absolute top-3 right-3 px-2 py-1 bg-white/20 backdrop-blur-md text-white text-[10px] font-bold rounded-lg uppercase tracking-wider border border-white/30">
                                     {{ $partitura->tipo->nombre ?? 'Sin Tipo' }}
@@ -61,23 +64,79 @@
                                 </svg>
                             </div>
 
-                            <div class="p-4 flex-1 flex flex-col">
-                                <h3 class="text-lg font-semibold text-gray-900 dark:text-white line-clamp-2">{{ $partitura->nombre }}</h3>
-                                <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">{{ $partitura->compositor }}</p>
+                            <div class="p-4 sm:p-5 flex-1 flex flex-col">
+                                <div class="mb-3 text-center">
+                                    <h3 class="text-base sm:text-lg font-bold text-gray-900 dark:text-white leading-tight group-hover:text-indigo-500 transition-colors line-clamp-2">
+                                        {{ $partitura->nombre }}
+                                    </h3>
+                                    <p class="text-xs sm:text-sm text-indigo-600 dark:text-indigo-400 font-medium line-clamp-1">
+                                        {{ $partitura->compositor }}
+                                    </p>
+                                </div>
 
-                                <div class="mt-auto flex gap-2 pt-3 border-t border-gray-100 dark:border-gray-600">
-                                    <a href="{{ Storage::url($partitura->archivo_pdf) }}" class="flex-1 text-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 rounded-lg transition">PDF</a>
-                                    <a href="{{ route('partituras.edit', $partitura) }}" class="flex-1 text-center border border-indigo-300 dark:border-indigo-900 rounded-lg text-indigo-700 hover:bg-indigo-50 dark:hover:bg-indigo-900 font-semibold py-2 transition">Editar</a>
-                                    <button wire:click="confirmDelete({{ $partitura->id }})" class="flex-1 text-center border border-red-300 dark:border-red-900 rounded-lg text-red-700 hover:bg-red-50 dark:hover:bg-red-900 font-semibold py-2 transition">Eliminar</button>
+                                <div class="mt-auto space-y-3">
+                                    <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
+                                        <div class="flex items-center gap-1 bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded">
+                                            <span class="font-semibold text-gray-700 dark:text-gray-300">Estante:</span>
+                                            {{ $partitura->estante ?? 'N/A' }}
+                                        </div>
+                                    </div>
+
+                                    <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-gray-100 dark:border-gray-600">
+                                        <a href="{{ Storage::url($partitura->archivo_pdf) }}" target="_blank"
+                                            class="flex-1 inline-flex justify-center items-center px-3 py-2 text-xs font-bold rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 transition-all">
+                                            PDF
+                                        </a>
+
+                                        <div class="flex gap-2 w-full sm:w-auto">
+                                            <button wire:click="toggleFavorite({{ $partitura->id }})"
+                                                class="flex-1 sm:flex-none inline-flex justify-center items-center px-3 py-2 bg-white dark:bg-gray-800 border {{ $partitura->is_favorite ? 'border-yellow-400' : 'border-gray-300 dark:border-gray-700' }} rounded-lg transition-all">
+                                                <svg class="h-4 w-4 {{ $partitura->is_favorite ? 'text-yellow-400 fill-current' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.54 1.118l-3.976-2.888a1 1 0 00-1.175 0l-3.976 2.888c-.784.57-1.838-.197-1.539-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                                                </svg>
+                                            </button>
+
+                                            <a href="{{ route('partituras.edit', $partitura) }}"
+                                                class="flex-1 sm:flex-none inline-flex justify-center items-center gap-1.5 px-3 py-2 bg-white dark:bg-gray-800 border border-indigo-300 dark:border-indigo-900 rounded-lg text-indigo-700 hover:bg-indigo-50 dark:hover:bg-indigo-900 transition-all text-xs font-semibold">
+                                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                                </svg>
+                                                <span class="hidden sm:inline">Editar</span>
+                                            </a>
+
+                                            <button wire:click="confirmDelete({{ $partitura->id }})"
+                                                class="flex-1 sm:flex-none inline-flex justify-center items-center gap-1.5 px-3 py-2 bg-white dark:bg-gray-800 border border-red-300 dark:border-red-900 rounded-lg text-red-700 hover:bg-red-50 dark:hover:bg-red-900 transition-all text-xs font-semibold">
+                                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                                </svg>
+                                                <span class="hidden sm:inline">Eliminar</span>
+                                            </button>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     @endforeach
                 </div>
+                <div class="mt-6">
+                    {{ $partituras->links() }}
+                </div>
             </div>
         </div>
     </div>
+
     @include('livewire.partituras.create-partitura')
 
-
+    @if($confirmingDelete)
+        <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4">
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl p-6 w-full max-w-md">
+                <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Confirmar eliminación</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">Esta acción eliminará la partitura seleccionada. ¿Quieres continuar?</p>
+                <div class="flex flex-col sm:flex-row justify-end gap-3">
+                    <button wire:click="$set('confirmingDelete', false)" class="px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition">Cancelar</button>
+                    <button wire:click="deletePartitura" class="px-4 py-2 rounded-lg bg-red-600 text-white hover:bg-red-700 transition">Eliminar</button>
+                </div>
+            </div>
+        </div>
+    @endif
 </div>
