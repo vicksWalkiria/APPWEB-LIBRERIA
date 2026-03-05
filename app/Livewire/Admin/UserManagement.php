@@ -54,7 +54,7 @@ class UserManagement extends Component
             ->when($this->search, function($query) {
                 $query->where(function($q) {
                     $q->where('name', 'like', '%' . $this->search . '%')
-                      ->orWhere('email', 'like', '%' . $this->search . '%');
+                    ->orWhere('email', 'like', '%' . $this->search . '%');
                 });
             })
             ->when($this->filterRole !== '', function($query) {
@@ -70,7 +70,7 @@ class UserManagement extends Component
 
     public function viewUserPartituras($userId)
 {
-    // Forzamos ir a la raíz con el parámetro de usuario
+    // redirigir a la pagina principal del user con ese id
     return redirect()->to('/?user_id=' . $userId);
 }
 }

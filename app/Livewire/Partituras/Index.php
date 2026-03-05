@@ -76,7 +76,7 @@ public function updatingSoloFavoritas()
     if ($this->userIdFilter) {
 
         $query->where('user_id', $this->userIdFilter);
-    } elseif (!auth()->user()->is_admin) {
+    } elseif (!auth()->user()?->is_admin) {
 
         $query->where('user_id', auth()->id());
     }
@@ -199,7 +199,7 @@ public function updatingSoloFavoritas()
             Storage::disk('public')->delete($partitura->archivo_pdf);
         }
         $partitura->delete();
-        session()->flash('message', 'Partitura eliminada correctamente.');
+        session()->flash('message', 'partitura eliminada correctamente.');
     }
 }
 }

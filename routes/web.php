@@ -39,5 +39,4 @@ Route::get('partituras/create', CreatePartitura::class)
 Route::get('partituras/{partitura}/edit', EditPartitura::class)
     ->middleware(['auth'])
     ->name('partituras.edit');
-
 require __DIR__.'/auth.php';
