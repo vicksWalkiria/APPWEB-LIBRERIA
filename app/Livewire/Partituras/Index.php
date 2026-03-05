@@ -7,6 +7,7 @@ use Livewire\WithPagination;
 use Livewire\WithFileUploads;
 use App\Models\Partitura;
 use App\Models\TipoPartitura;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Layout;
 
@@ -70,7 +71,16 @@ class Index extends Component
     #[Layout('layouts.app')]
     public function render()
     {
-        $query = Partitura::with('tipo');
+        // Cache de tipos para evitar consultas repetidas en cada request
+        $tipos = Cache::remember('tipos_partitura_list', 3600, function () {
+            return TipoPartitura::select('id', 'nombre')
+                ->orderBy('nombre')
+                ->get();
+        });
+
+        $query = Partitura::query()
+            ->select(['id', 'nombre', 'compositor', 'estante', 'archivo_pdf', 'user_id', 'tipo_partitura_id', 'is_favorite'])
+            ->with(['tipo:id,nombre']);
 
         if ($this->userIdFilter) {
             $query->where('user_id', $this->userIdFilter);
@@ -79,10 +89,13 @@ class Index extends Component
         }
 
         $query
-            ->where(function ($q) {
-                $q->where('nombre', 'like', '%' . $this->search . '%')
-                    ->orWhere('compositor', 'like', '%' . $this->search . '%')
-                    ->orWhere('estante', 'like', '%' . $this->search . '%');
+            ->when(trim($this->search) !== '', function ($q) {
+                $term = '%' . trim($this->search) . '%';
+                $q->where(function ($q2) use ($term) {
+                    $q2->where('nombre', 'like', $term)
+                        ->orWhere('compositor', 'like', $term)
+                        ->orWhere('estante', 'like', $term);
+                });
             })
             ->when($this->filtroTipo, function ($q) {
                 $q->whereHas('tipo', function ($subQ) {
@@ -96,7 +109,7 @@ class Index extends Component
 
         return view('livewire.partituras.index', [
             'partituras' => $query->paginate(12),
-            'tipos_db' => TipoPartitura::all(),
+            'tipos_db' => $tipos,
         ]);
     }
 

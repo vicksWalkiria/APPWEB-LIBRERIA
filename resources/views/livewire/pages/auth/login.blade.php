@@ -42,7 +42,7 @@ new #[Layout('layouts.guest')] class extends Component
 
             <div class="mt-6">
                 <x-input-label for="password" value="Contraseña" class="text-xs uppercase tracking-widest font-bold text-gray-500" />
-                <x-text-input wire:model="form.Password" id="password" class="form-input" type="password" name="password" required />
+                <x-text-input wire:model="form.password" id="password" class="form-input" type="password" name="password" required />
                 <x-input-error :messages="$errors->get('form.password')" class="mt-2" />
             </div>
 
