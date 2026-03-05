@@ -72,29 +72,20 @@ public function updatingSoloFavoritas()
 {
     $query = Partitura::with('tipo');
 
+    $idAMostrar = $this->userIdFilter ?? auth()->id();
+    $query->where('user_id', $idAMostrar);
 
-    if ($this->userIdFilter) {
-
-        $query->where('user_id', $this->userIdFilter);
-    } elseif (!auth()->user()?->is_admin) {
-
-        $query->where('user_id', auth()->id());
-    }
-
-
-    // Buscador global
+    // 2. BUSCADOR Y FILTROS
     $query->where(function($q) {
         $q->where('nombre', 'like', '%' . $this->search . '%')
-            ->orWhere('compositor', 'like', '%' . $this->search . '%')
-            ->orWhere('estante', 'like', '%' . $this->search . '%');
+          ->orWhere('compositor', 'like', '%' . $this->search . '%')
+          ->orWhere('estante', 'like', '%' . $this->search . '%');
     })
-    // Filtro por tipo de partitura
     ->when($this->filtroTipo, function($q) {
         $q->whereHas('tipo', function($subQ) {
             $subQ->where('nombre', $this->filtroTipo);
         });
     })
-    // Filtro de favoritas
     ->when($this->soloFavoritas, function($q) {
         $q->where('is_favorite', true);
     })
@@ -102,7 +93,7 @@ public function updatingSoloFavoritas()
 
     return view('livewire.partituras.index', [
         'partituras' => $query->paginate(12),
-        'tipos_db' => TipoPartitura::all()
+        'tipos' => \App\Models\TipoPartitura::all(),
     ]);
 }
 
@@ -113,7 +104,7 @@ public function updatingSoloFavoritas()
 
     public function guardar()
     {
-        // Si estamos editando, el PDF es opcional. Si es nueva, es obligatorio.
+
         $this->validate([
             'nombre' => 'required|min:3',
             'compositor'  => 'required|min:2',
@@ -122,7 +113,7 @@ public function updatingSoloFavoritas()
         ]);
 
         if ($this->editingPartituraId) {
-            // LÓGICA DE ACTUALIZACIÓN
+
             $partitura = Partitura::findOrFail($this->editingPartituraId);
 
             $datos = [
@@ -132,7 +123,6 @@ public function updatingSoloFavoritas()
                 'tipo_partitura_id' => $this->tipo_partitura_id,
             ];
 
-            // Si subió un PDF nuevo, borramos el viejo y guardamos el nuevo
             if ($this->archivo_pdf) {
                 if ($partitura->archivo_pdf) {
                     Storage::disk('public')->delete($partitura->archivo_pdf);
@@ -174,7 +164,7 @@ public function updatingSoloFavoritas()
 {
     $partitura = Partitura::findOrFail($id);
 
-    // Seguridad: O es el dueño o es admin
+    // O es el dueño o es admin
     if ($partitura->user_id !== auth()->id() && !auth()->user()->is_admin) {
         return;
     }
@@ -184,7 +174,7 @@ public function updatingSoloFavoritas()
     $this->compositor = $partitura->compositor;
     $this->estante = $partitura->estante;
     $this->tipo_partitura_id = $partitura->tipo_partitura_id;
-    // No cargamos el PDF aquí por seguridad/rendimiento
+
 
     $this->showingModal = true;
 }
@@ -193,7 +183,7 @@ public function updatingSoloFavoritas()
 {
     $partitura = Partitura::findOrFail($id);
 
-    // Seguridad: Solo el dueño o un admin pueden borrar
+    // Solo el dueño o un admin pueden borrar
     if ($partitura->user_id === auth()->id() || auth()->user()->is_admin) {
         if ($partitura->archivo_pdf) {
             Storage::disk('public')->delete($partitura->archivo_pdf);

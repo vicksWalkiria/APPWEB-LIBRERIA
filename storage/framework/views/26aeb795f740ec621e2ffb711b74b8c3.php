@@ -18,4 +18,11 @@ new class extends Component implements Livewire\Volt\Contracts\FunctionalCompone
         (new Actions\CallHook('mount'))->execute(static::$__context, $this, get_defined_vars());
     }
 
+    public function logout(\App\Livewire\Actions\Logout $logout)
+    {
+        $arguments = [static::$__context, $this, func_get_args()];
+
+        return (new Actions\CallMethod('logout'))->execute(...$arguments);
+    }
+
 };
