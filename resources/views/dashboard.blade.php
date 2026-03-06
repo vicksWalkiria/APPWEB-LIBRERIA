@@ -25,33 +25,23 @@
         </div>
     </x-slot>
 
-    {{-- PRUEBA --}}
-    {{-- <p class="text-white">PRUEBA: {{ $totalPartituras }}</p>
-    <script>
-        console.log('Total Partituras:', {{ $totalPartituras }});
-        console.log('Total Tipos de Partitura:', {{ $totalTipos }});
-        console.log('Última Actualización:', 'AAAAAAAAAAAAAAAAAAAAAAA');
-    </script> --}}
-
-    {{-- contadores --}}
-
-    {{-- <div class="py-4 sm:py-6 min-h-[calc(100vh-160px)] bg-gray-50 dark:bg-gray-900">
+    <div class="py-4 sm:py-6 min-h-[calc(100vh-160px)] bg-gray-50 dark:bg-gray-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-4 sm:mb-6">
                 <div class="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-lg sm:rounded-2xl shadow">
                     <p class="text-xs sm:text-sm text-gray-500">Partituras totales</p>
-                    <p class="mt-2 text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">{{ $totalPartituras }}</p>
+                    <p class="mt-2 text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">—</p>
                 </div>
 
                 <div class="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-lg sm:rounded-2xl shadow">
                     <p class="text-xs sm:text-sm text-gray-500">Tipos de partitura</p>
-                    <p class="mt-2 text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">{{ $totalTipos }}</p>
-                </div> --}}
+                    <p class="mt-2 text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">—</p>
+                </div>
 
-                {{-- <div class="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-lg sm:rounded-2xl shadow">
+                <div class="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-lg sm:rounded-2xl shadow">
                     <p class="text-xs sm:text-sm text-gray-500">Últimas añadidas</p>
-                    <p class="mt-2 text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">-</p>
-                </div> --}}
+                    <p class="mt-2 text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">—</p>
+                </div>
             </div>
 
             <div class="bg-white dark:bg-gray-800 rounded-lg sm:rounded-2xl shadow p-4 sm:p-6">

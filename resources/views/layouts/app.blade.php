@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Librería digital de partituras musicales">
     <title>@yield('title', 'Librería Musical')</title>
+
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -30,25 +31,25 @@
             <nav class="mt-2 sm:mt-0 flex justify-center gap-4">
                 <a href="{{ url('/') }}" class="hover:underline">Inicio</a>
                 <a href="{{ route('partituras.index') }}" class="hover:underline">Partituras</a>
-                @if(auth()->user()?->is_admin)
-                    <a href="{{ route('admin.users') }}" class="hover:underline">Usuarios</a>
-                @endif
+                <a href="{{ route('users.index') }}" class="hover:underline">Usuarios</a>
             </nav>
         </div>
     </footer>
 
     @livewireScripts
 
+    <!-- Alpine JS -->
     <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
+    <!-- global dark mode toggle logic -->
     <script>
         (function(){
-            const btn = document.getElementById('dark-mode-toggle');
-            const btnMobile = document.getElementById('dark-mode-toggle-mobile');
-            const iconSun = document.getElementById('icon-sun');
+            const btn      = document.getElementById('dark-mode-toggle');
+            const btnMobile= document.getElementById('dark-mode-toggle-mobile');
+            const iconSun  = document.getElementById('icon-sun');
             const iconMoon = document.getElementById('icon-moon');
             const iconSunM = document.getElementById('icon-sun-mobile');
-            const iconMoonM = document.getElementById('icon-moon-mobile');
+            const iconMoonM= document.getElementById('icon-moon-mobile');
             const darkClass = 'dark';
             const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
             const saved = localStorage.getItem('theme');
@@ -78,13 +79,6 @@
             if(btn) btn.addEventListener('click', toggleHandler);
             if(btnMobile) btnMobile.addEventListener('click', toggleHandler);
         })();
-    </script>
-
-    <script>
-        document.addEventListener('livewire:navigated', () => {
-            window.scrollTo(0, 0);
-            document.body.style.overflow = 'auto';
-        });
     </script>
 </body>
 </html>
