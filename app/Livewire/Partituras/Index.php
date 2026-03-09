@@ -1,8 +1,13 @@
+    public function deletePartitura($id)
+    {
+        $this->delete($id);
+    }
 <?php
 
 namespace App\Livewire\Partituras;
 
 use Livewire\Component;
+use Livewire\WithPagination;
 use Livewire\WithFileUploads;
 use App\Models\Partitura;
 use App\Models\TipoPartitura;
@@ -11,9 +16,10 @@ use Livewire\Attributes\Layout;
 
 class Index extends Component
 {
-    use WithFileUploads;
+    use WithFileUploads, WithPagination;
 
     public $showingModal = false;
+    public $partituraToDelete;
     public $search = '';
     public $filtroTipo = '';
     public $soloFavoritas = false;
