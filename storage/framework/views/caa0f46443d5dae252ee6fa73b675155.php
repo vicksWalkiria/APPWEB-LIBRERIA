@@ -19,7 +19,7 @@
                     </div>
 
                     <div class="flex-1 min-w-0">
-                        <h1 class="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white line-clamp-2">Lifehouse <span class="text-indigo-500">Biblioteca Musical</span></h1>
+                        <h1 class="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white line-clamp-2">HARPIX <span class="text-indigo-500">Biblioteca Musical</span></h1>
                         <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">Panel profesional · Gestiona partituras y catálogos con precisión</p>
                     </div>
                 </div>
