@@ -1,9 +1,4 @@
-    public function deletePartitura($id)
-    {
-        $this->delete($id);
-    }
 <?php
-
 namespace App\Livewire\Partituras;
 
 use Livewire\Component;
@@ -17,6 +12,11 @@ use Livewire\Attributes\Layout;
 class Index extends Component
 {
     use WithFileUploads, WithPagination;
+
+    public function deletePartitura($id)
+    {
+        $this->delete($id);
+    }
 
     public $showingModal = false;
     public $partituraToDelete;
