@@ -117,8 +117,7 @@ test('index elimina la partitura del usuario y su pdf', function () {
     $this->actingAs($user);
 
     Livewire::test(Index::class)
-        ->set('partituraToDelete', $partitura->id)
-        ->call('deletePartitura')
+        ->call('deletePartitura', $partitura->id)
         ->assertSet('confirmingDelete', false);
 
     $this->assertDatabaseMissing('partituras', ['id' => $partitura->id]);
