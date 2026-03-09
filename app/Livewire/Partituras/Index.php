@@ -1,3 +1,7 @@
+    public function deletePartitura($id)
+    {
+        $this->delete($id);
+    }
 <?php
 
 namespace App\Livewire\Partituras;
