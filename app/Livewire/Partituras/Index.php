@@ -101,21 +101,14 @@ public function updatingSoloFavoritas()
         'partituras' => $query->paginate(12),
         'tipos_db' => TipoPartitura::all()
     ]);
+
 }
 
-    public function showCreateModal()
-    public function showCreateModal()
-    {
-        $this->showingModal = true;
-    }
-
-    public function guardar()
     public function guardar()
     {
         // Si estamos editando, el PDF es opcional. Si es nueva, es obligatorio.
         $this->validate([
             'nombre' => 'required|min:3',
-            'compositor'  => 'required|min:2',
             'compositor'  => 'required|min:2',
             'tipo_partitura_id' => 'required|exists:tipos_partitura,id',
             'archivo_pdf' => 'required|mimes:pdf|max:10240',
