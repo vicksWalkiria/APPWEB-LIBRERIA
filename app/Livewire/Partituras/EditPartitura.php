@@ -5,6 +5,7 @@ namespace App\Livewire\Partituras;
 use Livewire\Component;
 use App\Models\Partitura;
 use App\Models\TipoPartitura;
+use Illuminate\Support\Facades\Auth;
 use Livewire\WithFileUploads;
 use Livewire\Attributes\Layout;
 use Illuminate\Support\Facades\Storage;
@@ -20,7 +21,7 @@ class EditPartitura extends Component
     public function mount(Partitura $partitura)
     {
         // Solo el dueño puede editar su partitura
-        if ($partitura->user_id !== auth()->id()) {
+        if ($partitura->user_id !== Auth::id() && !Auth::user()->is_admin) {
             abort(403);
         }
 
@@ -33,6 +34,9 @@ class EditPartitura extends Component
 
     public function update()
     {
+        if ($this->partitura->user_id !== Auth::id() && !Auth::user()->is_admin) {
+            abort(403);
+        }
         $this->validate([
             'nombre' => 'required|min:3',
             'compositor' => 'required',
@@ -57,7 +61,10 @@ class EditPartitura extends Component
 
         $this->partitura->update($datos);
 
-        session()->flash('message', '¡Partitura actualizada correctamente!');
+        if (Auth::user()->is_admin && $this->partitura->user_id !== Auth::id()) {
+            return redirect()->route('partituras.index', ['user_id' => $this->partitura->user_id]);
+        }
+
         return redirect()->route('partituras.index');
     }
 

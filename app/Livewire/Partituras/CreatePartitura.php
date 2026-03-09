@@ -41,10 +41,7 @@ class CreatePartitura extends Component
 {
     $this->validate();
 
-    // 1. DETERMINAR EL DUEÑO REAL (Sin errores)
-    // Prioridad 1: Si hay un ID en la URL (?user_id=), usamos ese.
-    // Prioridad 2: Si no, usamos el ID que se capturó al cargar el componente.
-    // Prioridad 3: Si todo falla y no soy admin, soy yo mismo.
+
 
     $idDestino = request('user_id') ?? $this->userId;
 
@@ -61,16 +58,22 @@ class CreatePartitura extends Component
         'tipo_partitura_id' => $this->tipo_partitura_id,
         'estante'           => $this->estante,
         'archivo_pdf'       => $rutaPdf,
-        'user_id'           => $idDestino, // Usamos la variable local ciega
+        'user_id'           => $idDestino,
     ]);
+
+    if (Auth::user()->is_admin && $idDestino != Auth::id()) {
+        $usuarioDestino = \App\Models\User::find($idDestino);
+        if ($usuarioDestino) {
+            $usuarioDestino->notify(new \App\Notifications\PartituraAsignada($partitura));
+        }
+    }
 
     $this->reset(['nombre', 'compositor', 'tipo_partitura_id', 'estante', 'archivo_pdf']);
     $this->showingModal = false;
 
     session()->flash('message', 'Partitura guardada correctamente.');
 
-    // 3. RECARGA LIMPIA
-    // Esto mantendrá el tema oscuro y la URL con el user_id correcto.
+
     return $this->js('window.location.reload()');
 }
 
