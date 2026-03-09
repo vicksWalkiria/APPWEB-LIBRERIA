@@ -27,4 +27,4 @@ jobs:
       - name: Run migrations
         run: php artisan migrate --env=testing --force
       - name: Run tests
-        run: vendor/bin/phpunit
+        run: vendor/bin/pest
