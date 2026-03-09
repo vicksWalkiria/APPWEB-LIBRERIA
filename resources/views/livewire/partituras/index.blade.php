@@ -1,4 +1,4 @@
-<div id="contenedor-raiz-livewire" wire:key="v-{{ now()->timestamp }}-biblioteca" class="py-4 sm:py-12">
+<div id="contenedor-raiz-livewire" class="py-4 sm:py-6">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div id="mi-biblioteca-contenido" class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg sm:rounded-xl">
             <div class="p-4 sm:p-6 text-gray-900 dark:text-gray-100">

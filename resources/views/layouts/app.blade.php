@@ -40,6 +40,32 @@
         </div>
 
         <script>
+            // Theme utils: keep theme in sync across pages / Livewire navigation (no reload needed)
+            window.theme = {
+                key: 'theme',
+                get() {
+                    return localStorage.getItem(this.key);
+                },
+                set(value) {
+                    localStorage.setItem(this.key, value);
+                    document.documentElement.classList.toggle('dark', value === 'dark');
+                },
+                init() {
+                    const stored = this.get();
+                    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    const value = stored === 'dark' || (!stored && prefersDark) ? 'dark' : 'light';
+                    this.set(value);
+                },
+            };
+
+            window.theme.init();
+
+            window.addEventListener('storage', (event) => {
+                if (event.key === window.theme.key) {
+                    window.theme.init();
+                }
+            });
+
             document.addEventListener('livewire:navigating', () => {
                 // Limpieza antes de salir de la página
                 document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
@@ -52,28 +78,13 @@
                 window.scrollTo(0, 0);
                 document.body.style.overflow = 'auto';
                 document.body.classList.remove('modal-open', 'overflow-hidden');
+
+                window.theme.init();
+
+                if (window.Livewire) {
+                    window.Livewire.navigating = false;
+                }
             });
-
-            document.addEventListener('livewire:navigated', () => {
-        window.Livewire.navigating = false;
-    });
         </script>
-        {{-- tampoco funciopna --}}
-        <script>
-    document.addEventListener('livewire:navigated', () => {
-        const contenido = document.getElementById('mi-biblioteca-contenido');
-        const contenedorRaiz = document.getElementById('contenedor-raiz-livewire');
-
-        // El apaño: si el contenido se ha salido de su sitio, lo metemos a la fuerza
-        if (contenido && contenedorRaiz && !contenedorRaiz.contains(contenido)) {
-            // Buscamos el contenedor de ancho máximo para que mantenga el diseño
-            const wrapper = contenedorRaiz.querySelector('.max-w-7xl');
-            if (wrapper) {
-                wrapper.appendChild(contenido);
-                console.log('Reparación visual aplicada: Div devuelto a su sitio.');
-            }
-        }
-    });
-</script>
     </body>
 </html>

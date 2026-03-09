@@ -13,8 +13,36 @@
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+        <script>
+            // Keep theme consistent with main app (no reload needed)
+            window.theme = window.theme || {
+                key: 'theme',
+                get() {
+                    return localStorage.getItem(this.key);
+                },
+                set(value) {
+                    localStorage.setItem(this.key, value);
+                    document.documentElement.classList.toggle('dark', value === 'dark');
+                },
+                init() {
+                    const stored = this.get();
+                    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    const value = stored === 'dark' || (!stored && prefersDark) ? 'dark' : 'light';
+                    this.set(value);
+                },
+            };
+
+            window.theme.init();
+
+            window.addEventListener('storage', (event) => {
+                if (event.key === window.theme.key) {
+                    window.theme.init();
+                }
+            });
+        </script>
     </head>
-    <body class="font-sans text-gray-900 antialiased">
+    <body class="font-sans text-gray-900 antialiased bg-gray-100 dark:bg-gray-900">
         <div class="min-h-screen flex flex-col sm:justify-center items-center pt-4 sm:pt-6 px-4 sm:px-0 bg-gray-100 dark:bg-gray-900">
             <div>
                 <a href="/" wire:navigate>
