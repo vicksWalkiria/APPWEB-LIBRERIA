@@ -6,6 +6,7 @@ use Livewire\Component;
 use Livewire\WithFileUploads;
 use App\Models\Partitura;
 use App\Models\TipoPartitura;
+use App\Notifications\PartituraAsignada;
 use Illuminate\Support\Facades\Auth;
 
 class CreatePartitura extends Component
@@ -52,7 +53,7 @@ class CreatePartitura extends Component
     $rutaPdf = $this->archivo_pdf->store('partituras', 'public');
 
     // 2. CREACIÓN ÚNICA
-    Partitura::create([
+    $partitura = Partitura::create([
         'nombre'            => $this->nombre,
         'compositor'        => $this->compositor,
         'tipo_partitura_id' => $this->tipo_partitura_id,
@@ -64,7 +65,7 @@ class CreatePartitura extends Component
     if (Auth::user()->is_admin && $idDestino != Auth::id()) {
         $usuarioDestino = \App\Models\User::find($idDestino);
         if ($usuarioDestino) {
-            $usuarioDestino->notify(new \App\Notifications\PartituraAsignada($partitura));
+            $usuarioDestino->notify(new PartituraAsignada($partitura, 'creada'));
         }
     }
 

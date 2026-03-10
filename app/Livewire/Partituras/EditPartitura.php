@@ -5,6 +5,8 @@ namespace App\Livewire\Partituras;
 use Livewire\Component;
 use App\Models\Partitura;
 use App\Models\TipoPartitura;
+use App\Models\User;
+use App\Notifications\PartituraAsignada;
 use Illuminate\Support\Facades\Auth;
 use Livewire\WithFileUploads;
 use Livewire\Attributes\Layout;
@@ -37,6 +39,7 @@ class EditPartitura extends Component
         if ($this->partitura->user_id !== Auth::id() && !Auth::user()->is_admin) {
             abort(403);
         }
+
         $this->validate([
             'nombre' => 'required|min:3',
             'compositor' => 'required',
@@ -52,14 +55,22 @@ class EditPartitura extends Component
         ];
 
         if ($this->archivo_nuevo) {
-            // Si hay un PDF nuevo, borramos el físico antiguo para no ocupar espacio
             if ($this->partitura->archivo_pdf) {
                 Storage::disk('public')->delete($this->partitura->archivo_pdf);
             }
             $datos['archivo_pdf'] = $this->archivo_nuevo->store('partituras', 'public');
         }
 
+        // 1. Guardamos los cambios
         $this->partitura->update($datos);
+
+
+        $usuarioDueño = User::find($this->partitura->user_id);
+
+        if ($usuarioDueño) {
+
+            $usuarioDueño->notify(new PartituraAsignada($this->partitura, 'actualizada'));
+        }
 
         if (Auth::user()->is_admin && $this->partitura->user_id !== Auth::id()) {
             return redirect()->route('partituras.index', ['user_id' => $this->partitura->user_id]);

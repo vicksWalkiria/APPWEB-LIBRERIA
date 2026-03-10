@@ -50,6 +50,12 @@ $logout = function (Logout $logout) {
             </div>
 
             <div class="hidden sm:flex sm:items-center sm:ms-6 gap-4">
+                {{-- las notis --}}
+
+                @auth
+                    <livewire:notificaciones-bell />
+                @endauth
+
                 <button @click="toggleDark" type="button" class="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none transition">
                     <svg x-show="!darkMode" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
@@ -79,6 +85,7 @@ $logout = function (Logout $logout) {
                             </button>
                         @else
                             <x-dropdown-link :href="route('login')" wire:navigate>Iniciar sesión</x-dropdown-link>
+                            <x-dropdown-link :href="route('register')" wire:navigate>Registrarse</x-dropdown-link>
                         @endauth
                     </x-slot>
                 </x-dropdown>
