@@ -56,13 +56,17 @@ public function toggleFavorite($id)
 {
     $partitura = Partitura::findOrFail($id);
 
-    if ($partitura->user_id !== auth()->id()) {
-        session()->flash('error', 'Solo puedes marcar como favoritas tus propias partituras.');
+
+    if ($partitura->user_id !== auth()->id() && !auth()->user()->is_admin) {
+        session()->flash('error', 'No tienes permiso para marcar esta partitura.');
         return;
     }
+
     $partitura->update([
         'is_favorite' => !$partitura->is_favorite
     ]);
+
+    $this->dispatch('$refresh');
 }
 
 public function updatingSoloFavoritas()

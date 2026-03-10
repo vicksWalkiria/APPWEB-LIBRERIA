@@ -20,6 +20,7 @@ class Partitura extends Model
         'estante',
         'archivo_pdf',
         'user_id',
+        'is_favorite'
     ];
 
 
