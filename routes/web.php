@@ -4,6 +4,7 @@ use App\Livewire\Partituras\Index;
 use Illuminate\Support\Facades\Route;
 use App\Livewire\Partituras\CreatePartitura;
 use App\Livewire\Partituras\EditPartitura;
+use App\Livewire\Admin\UserManagement;
 use Illuminate\Support\Facades\Auth;
 
 Route::get('/', Index::class)->name('partituras.index');
@@ -24,20 +25,20 @@ Route::post('logout', function () {
     return redirect('/');
 })->middleware('auth')->name('logout');
 
-    //crear partitura
+// Rutas de Partituras
 Route::get('partituras/create', CreatePartitura::class)
     ->middleware(['auth'])
     ->name('partituras.create');
 
-    //editar partitura
 Route::get('partituras/{partitura}/edit', EditPartitura::class)
     ->middleware(['auth'])
     ->name('partituras.edit');
 
-// front-end dummy routes para gestión de usuarios (vistas solamente)
-Route::view('users', 'users.index')
+
+Route::get('users', UserManagement::class)
     ->middleware(['auth'])
-    ->name('users.index');
+    ->name('admin.users');
+
 
 Route::get('users/create', function () {
     return view('users.create');
