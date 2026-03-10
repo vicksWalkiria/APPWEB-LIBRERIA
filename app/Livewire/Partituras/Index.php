@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Livewire\Partituras;
 
 use Livewire\Component;
@@ -10,13 +9,17 @@ use App\Models\TipoPartitura;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Layout;
 
-
 class Index extends Component
 {
-    use WithPagination;
-    use WithFileUploads;
+    use WithFileUploads, WithPagination;
+
+    public function deletePartitura($id)
+    {
+        $this->delete($id);
+    }
 
     public $showingModal = false;
+    public $partituraToDelete;
     public $search = '';
     public $filtroTipo = '';
     public $soloFavoritas = false;
@@ -95,12 +98,8 @@ public function updatingSoloFavoritas()
         'partituras' => $query->paginate(12),
         'tipos' => \App\Models\TipoPartitura::all(),
     ]);
-}
 
-    public function showCreateModal()
-    {
-        $this->showingModal = true;
-    }
+}
 
     public function guardar()
     {
@@ -109,7 +108,7 @@ public function updatingSoloFavoritas()
             'nombre' => 'required|min:3',
             'compositor'  => 'required|min:2',
             'tipo_partitura_id' => 'required|exists:tipos_partitura,id',
-            'archivo_pdf' => $this->editingPartituraId ? 'nullable|mimes:pdf|max:10240' : 'required|mimes:pdf|max:10240',
+            'archivo_pdf' => 'required|mimes:pdf|max:10240',
         ]);
 
         if ($this->editingPartituraId) {
@@ -155,9 +154,10 @@ public function updatingSoloFavoritas()
     public function cerrarModal()
     {
         $this->showingModal = false;
-        $this->editingPartituraId = null;
-        $this->reset(['nombre', 'compositor', 'estante', 'archivo_pdf', 'tipo_partitura_id']);
         $this->dispatch('close-modal', 'create-partitura-modal');
+        $this->reset(['nombre', 'compositor', 'estante', 'archivo_pdf', 'tipo_partitura_id']);
+
+        session()->flash('message', '¡Partitura añadida con éxito!');
     }
 
     public function edit($id)

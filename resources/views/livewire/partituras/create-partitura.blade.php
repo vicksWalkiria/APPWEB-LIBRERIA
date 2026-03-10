@@ -15,16 +15,16 @@
             <div class="space-y-4 sm:space-y-6">
                 {{-- Título --}}
                 <div>
-                    <x-input-label for="nombre" value="Título de la obra" class="text-xs font-bold text-gray-500 uppercase" />
-                    <x-text-input wire:model="nombre" id="nombre" class="block w-full bg-gray-50 dark:bg-gray-900 border-none rounded-lg sm:rounded-xl py-2 sm:py-3 mt-1 text-sm sm:text-base" type="text" placeholder="Ej: Claro de Luna" />
+                    <x-input-label for="nombre" value="Título de la obra *" class="text-xs font-bold text-gray-500 uppercase" />
+                    <x-text-input wire:model="nombre" id="nombre" class="form-input mt-1" type="text" placeholder="Ej: Claro de Luna" />
                     <x-input-error :messages="$errors->get('nombre')" class="mt-2" />
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     {{-- Compositor --}}
                     <div>
-                        <x-input-label for="compositor" value="Compositor" class="text-xs font-bold text-gray-500 uppercase" />
-                        <x-text-input wire:model="compositor" id="compositor" class="block w-full bg-gray-50 dark:bg-gray-900 border-none rounded-lg sm:rounded-xl py-2 sm:py-3 mt-1 text-sm sm:text-base" type="text" placeholder="Ej: Beethoven" />
+                        <x-input-label for="compositor" value="Compositor *" class="text-xs font-bold text-gray-500 uppercase" />
+                        <x-text-input wire:model="compositor" id="compositor" class="form-input mt-1" type="text" placeholder="Ej: Beethoven" />
                         <x-input-error :messages="$errors->get('compositor')" class="mt-2" />
                     </div>
                     {{-- Tipo --}}
@@ -44,7 +44,7 @@
                 {{-- Estante --}}
                 <div>
                     <x-input-label for="estante" value="Estante / Ubicación" class="text-xs font-bold text-gray-500 uppercase" />
-                    <x-text-input wire:model="estante" id="estante" class="block w-full bg-gray-50 dark:bg-gray-900 border-none rounded-lg sm:rounded-xl py-2 sm:py-3 mt-1 text-sm sm:text-base" type="text" placeholder="Ej: A-12" />
+                    <x-text-input wire:model="estante" id="estante" class="form-input mt-1" type="text" placeholder="Ej: A-12" />
                 </div>
 
                 {{-- Subida de PDF --}}
