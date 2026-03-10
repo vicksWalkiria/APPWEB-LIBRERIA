@@ -52,7 +52,7 @@ class CreatePartitura extends Component
 
     $rutaPdf = $this->archivo_pdf->store('partituras', 'public');
 
-    // 2. CREACIÓN ÚNICA
+
     $partitura = Partitura::create([
         'nombre'            => $this->nombre,
         'compositor'        => $this->compositor,

@@ -61,6 +61,32 @@ if (isset($__slots)) unset($__slots);
         </div>
 
         <script>
+
+            window.theme = {
+                key: 'theme',
+                get() {
+                    return localStorage.getItem(this.key);
+                },
+                set(value) {
+                    localStorage.setItem(this.key, value);
+                    document.documentElement.classList.toggle('dark', value === 'dark');
+                },
+                init() {
+                    const stored = this.get();
+                    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    const value = stored === 'dark' || (!stored && prefersDark) ? 'dark' : 'light';
+                    this.set(value);
+                },
+            };
+
+            window.theme.init();
+
+            window.addEventListener('storage', (event) => {
+                if (event.key === window.theme.key) {
+                    window.theme.init();
+                }
+            });
+
             document.addEventListener('livewire:navigating', () => {
                 // Limpieza antes de salir de la página
                 document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
@@ -73,29 +99,14 @@ if (isset($__slots)) unset($__slots);
                 window.scrollTo(0, 0);
                 document.body.style.overflow = 'auto';
                 document.body.classList.remove('modal-open', 'overflow-hidden');
+
+                window.theme.init();
+
+                if (window.Livewire) {
+                    window.Livewire.navigating = false;
+                }
             });
-
-            document.addEventListener('livewire:navigated', () => {
-        window.Livewire.navigating = false;
-    });
         </script>
-        
-        <script>
-    document.addEventListener('livewire:navigated', () => {
-        const contenido = document.getElementById('mi-biblioteca-contenido');
-        const contenedorRaiz = document.getElementById('contenedor-raiz-livewire');
-
-        // El apaño: si el contenido se ha salido de su sitio, lo metemos a la fuerza
-        if (contenido && contenedorRaiz && !contenedorRaiz.contains(contenido)) {
-            // Buscamos el contenedor de ancho máximo para que mantenga el diseño
-            const wrapper = contenedorRaiz.querySelector('.max-w-7xl');
-            if (wrapper) {
-                wrapper.appendChild(contenido);
-                console.log('Reparación visual aplicada: Div devuelto a su sitio.');
-            }
-        }
-    });
-</script>
     </body>
 </html>
 <?php /**PATH C:\Users\marco\Desktop\walkiriaapps\Libreria\APPWEB-LIBRERIA\resources\views/layouts/app.blade.php ENDPATH**/ ?>

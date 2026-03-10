@@ -9,22 +9,21 @@ class TestScoreController extends Controller
 {
     public function procesarPrueba(Request $request)
     {
-        // 1. LÓGICA DE VALIDACIÓN
-        // Comprobamos que los datos sean correctos antes de hacer nada
+
         $request->validate([
             'titulo' => 'required|min:3',
             'autor'  => 'required',
             'archivo_pdf' => 'required|mimes:pdf|max:2048', // Solo PDF y máximo 2MB
         ]);
 
-        // 2. LÓGICA DE MENSAJE PERSONALIZADO
+
         $mensajeExtra = "Partitura recibida correctamente.";
 
         if (strtolower($request->autor) == 'bach') {
             $mensajeExtra = "¡Atención! Has subido una obra de un maestro del Barroco.";
         }
 
-        // 3. LÓGICA DE ALMACENAMIENTO DE ARCHIVOS
+
         $ruta = null;
         if ($request->hasFile('archivo_pdf')) {
             // Creamos un nombre único usando el tiempo actual para que no se sobreescriban
@@ -32,7 +31,6 @@ class TestScoreController extends Controller
             $ruta = $request->file('archivo_pdf')->storeAs('partituras', $nombreLimpio, 'public');
         }
 
-        // 4. RESPUESTA FINAL
         return response()->json([
             'status' => 'OK',
             'mensaje_personalizado' => $mensajeExtra,

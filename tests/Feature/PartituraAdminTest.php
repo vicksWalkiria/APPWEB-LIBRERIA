@@ -12,7 +12,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 class PartituraAdminTest extends TestCase
 {
-    use RefreshDatabase; // Esto limpia la base de datos después de cada test
+    use RefreshDatabase;
 
     public function test_admin_puede_editar_partitura_de_otro_usuario()
     {

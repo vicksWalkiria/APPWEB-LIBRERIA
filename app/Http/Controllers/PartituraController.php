@@ -63,8 +63,8 @@ class PartituraController extends Controller
 }
 
 
-    // Actualiza una partitura existente, permitiendo cambiar su pdf y
-    // haciendo asegurar que el catálogo opcional esté sincronizado
+    // Actualiza una partitura existente, permitiendo cambiar su pdf, y eliminando el archivo anterior si es necesario.
+
     public function update(Request $request, Partitura $partitura)
     {
         $validated = $this->validateData($request, false);

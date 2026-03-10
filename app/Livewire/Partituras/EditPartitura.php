@@ -61,7 +61,7 @@ class EditPartitura extends Component
             $datos['archivo_pdf'] = $this->archivo_nuevo->store('partituras', 'public');
         }
 
-        // 1. Guardamos los cambios
+
         $this->partitura->update($datos);
 
 

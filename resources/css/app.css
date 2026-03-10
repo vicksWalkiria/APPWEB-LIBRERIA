@@ -2,6 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Hide Alpine elements until JS is ready */
+[x-cloak] { display: none !important; }
+
 @layer components {
 	.card {
 		@apply bg-white dark:bg-gray-800 rounded-2xl shadow p-6;

@@ -45,6 +45,6 @@ class Partitura extends Model
             return null;
         }
 
-        return Storage::disk('public')->url($this->archivo_pdf); //Esto da un error porque detecta el metodo url pero si funciona
+        return Storage::disk('public')->url($this->archivo_pdf);
     }
 }

@@ -15,7 +15,7 @@ use Livewire\Volt\Component;
             </svg>
         </div>
         <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight text-center">
-            Lifehouse <span class="text-indigo-500">Biblioteca Musical</span>
+            HARPIX <span class="text-indigo-500">Biblioteca Musical</span>
         </h1>
         <p class="text-gray-500 dark:text-gray-400 text-xs sm:text-sm italic text-center mt-2">Gestiona tus partituras con profesionalidad</p>
     </div>
