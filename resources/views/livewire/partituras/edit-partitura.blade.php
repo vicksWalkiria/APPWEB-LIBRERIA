@@ -1,4 +1,4 @@
-<x-app-layout>
+
     <x-slot name="header">
         <h2 class="font-semibold text-lg sm:text-xl text-gray-900 dark:text-white leading-tight">
             Editar Partitura
@@ -23,7 +23,7 @@
                         </div>
                         <div>
                             <x-input-label for="tipo_partitura_id" value="Tipo de Partitura" class="text-xs font-bold text-gray-500 uppercase" />
-                            <select wire:model="tipo_partitura_id" id="tipo_partitura_id" 
+                            <select wire:model="tipo_partitura_id" id="tipo_partitura_id"
                                 class="block w-full bg-gray-50 dark:bg-gray-900 border-none rounded-lg sm:rounded-xl py-2 sm:py-3 mt-1 text-xs sm:text-sm text-gray-500 focus:ring-2 focus:ring-indigo-500">
                                 <option value="">Selecciona un tipo...</option>
                                 @foreach($tipos as $tipo)
@@ -70,4 +70,4 @@
             </div>
         </div>
     </div>
-</x-app-layout>
+
