@@ -21,7 +21,7 @@ $logout = function (Logout $logout) {
             <div class="flex">
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('partituras.index') }}" wire:navigate>
-                        <x-application-logo class="block h-9 w-auto fill-current text-indigo-600" />
+                        <x-application-logo class="block h-8 sm:h-9 w-auto fill-current text-indigo-600" />
                     </a>
                 </div>
 

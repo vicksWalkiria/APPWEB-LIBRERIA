@@ -24,6 +24,7 @@ class CreatePartitura extends Component
         'compositor' => 'required',
         'tipo_partitura_id' => 'required|exists:tipos_partitura,id',
         'archivo_pdf' => 'required|mimes:pdf|max:10240',
+        'archivo_pdf' => 'required|mimes:pdf|max:10240',
     ];
 
     public function mount($user = null)
