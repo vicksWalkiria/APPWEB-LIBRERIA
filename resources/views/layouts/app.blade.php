@@ -6,7 +6,7 @@
     <meta name="description" content="Librería digital de partituras musicales">
     <title>@yield('title', 'Librería Musical')</title>
 
-    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('logo.svg') }}">
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
 

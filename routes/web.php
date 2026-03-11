@@ -7,7 +7,11 @@ use App\Livewire\Partituras\EditPartitura;
 use App\Livewire\Admin\UserManagement;
 use Illuminate\Support\Facades\Auth;
 
-Route::get('/', Index::class)->name('partituras.index');
+Route::get('/', function () {
+    return redirect()->route('login');
+});
+
+Route::get('/biblioteca', Index::class)->middleware(['auth'])->name('partituras.index');
 
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])

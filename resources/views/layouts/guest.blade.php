@@ -7,6 +7,8 @@
 
         <title>{{ config('app.name', 'HARPIX Biblioteca Musical') }}</title>
 
+
+
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
@@ -15,32 +17,39 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
 
         <script>
-            // Keep theme consistent with main app (no reload needed)
-            window.theme = window.theme || {
-                key: 'theme',
-                get() {
-                    return localStorage.getItem(this.key);
-                },
-                set(value) {
-                    localStorage.setItem(this.key, value);
-                    document.documentElement.classList.toggle('dark', value === 'dark');
-                },
-                init() {
-                    const stored = this.get();
-                    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                    const value = stored === 'dark' || (!stored && prefersDark) ? 'dark' : 'light';
-                    this.set(value);
-                },
-            };
+    window.theme = {
+        key: 'theme',
+        get() {
+            return localStorage.getItem(this.key);
+        },
+        set(value) {
+            localStorage.setItem(this.key, value);
+            if (value === 'dark') {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        },
+        init() {
+            const stored = this.get();
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-            window.theme.init();
+            const value = stored ? stored : (prefersDark ? 'dark' : 'light');
+            this.set(value);
+        },
+    };
 
-            window.addEventListener('storage', (event) => {
-                if (event.key === window.theme.key) {
-                    window.theme.init();
-                }
-            });
-        </script>
+
+    window.theme.init();
+
+
+    document.addEventListener('livewire:navigated', () => {
+        window.theme.init();
+    });
+</script>
+
+        <link rel="icon" type="image/svg+xml" href="{{ asset('logo.svg') }}">
+
     </head>
     <body class="font-sans text-gray-900 antialiased bg-gray-100 dark:bg-gray-900">
         <div class="min-h-screen flex flex-col sm:justify-center items-center pt-4 sm:pt-6 px-4 sm:px-0 bg-gray-100 dark:bg-gray-900">
