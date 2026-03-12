@@ -81,7 +81,7 @@ class CreatePartitura extends Component
     session()->flash('message', 'Partitura guardada correctamente.');
 
 
-    return $this->js('window.location.reload()');
+    return redirect()->route('partituras.index');
 }
 
     public function render()
