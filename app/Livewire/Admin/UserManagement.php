@@ -71,6 +71,6 @@ class UserManagement extends Component
     public function viewUserPartituras($userId)
 {
     // redirigir a la pagina principal del user con ese id
-    return redirect()->to('/?user_id=' . $userId);
+    return redirect()->to('/biblioteca?user_id=' . $userId . '&page=1');
 }
 }

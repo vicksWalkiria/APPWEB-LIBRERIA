@@ -35,9 +35,15 @@ class Index extends Component
     public $nombre, $compositor, $estante, $archivo_pdf, $tipo_partitura_id;
 
 
-    public function mount()
+public function mount()
 {
-    $this->userIdFilter = request()->query('user_id');
+    $requestedUserId = request()->query('user_id') ?? request()->route('user');
+    if ($requestedUserId && auth()->user()->is_admin) {
+        $this->userIdFilter = $requestedUserId;
+    } else {
+        $this->userIdFilter = auth()->id();
+    }
+    $this->resetPage();
 }
 
 public function updatingSearch()
@@ -78,7 +84,6 @@ public function updatingSoloFavoritas()
     public function render()
 {
     $query = Partitura::with('tipo');
-
     $idAMostrar = $this->userIdFilter ?? auth()->id();
     $query->where('user_id', $idAMostrar);
 
@@ -145,7 +150,7 @@ public function updatingSoloFavoritas()
                 'compositor' => $this->compositor,
                 'estante'   => $this->estante,
                 'archivo_pdf' => $rutaPdf,
-                'user_id' => auth()->id(),
+                'user_id' => $this->userIdFilter ?: auth()->id(),
                 'tipo_partitura_id' => $this->tipo_partitura_id,
             ]);
             session()->flash('message', '¡Partitura añadida con éxito!');
