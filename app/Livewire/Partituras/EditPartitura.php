@@ -86,7 +86,7 @@ $url = (Auth::user()->is_admin && $this->partitura->user_id !== Auth::id())
     public function render()
     {
         return view('livewire.partituras.edit-partitura', [
-            'tipos' => TipoPartitura::all()
+            'tipos' => \App\Models\TipoPartitura::allWithDefaults()
         ]);
     }
 }

@@ -95,6 +95,20 @@ class PartituraController extends Controller
         return response()->json(null, Response::HTTP_NO_CONTENT);
     }
 
+    public function pdf(Partitura $partitura)
+    {
+        if ($partitura->user_id !== Auth::id() && !Auth::user()->is_admin) {
+            abort(403);
+        }
+
+        $path = $partitura->archivo_pdf;
+        if (!$path || !Storage::disk('public')->exists($path)) {
+            abort(404);
+        }
+
+        return Storage::disk('public')->response($path);
+    }
+
 
     //Valida los datos comunes para crear o actualizar partituras
     private function validateData(Request $request, bool $isCreate): array
@@ -120,3 +134,4 @@ class PartituraController extends Controller
     return TipoPartitura::firstOrCreate(['nombre' => $nombre]);
 }
 }
+

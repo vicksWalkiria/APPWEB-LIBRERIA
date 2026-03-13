@@ -34,9 +34,25 @@ class User extends Authenticatable implements MustVerifyEmail
         'remember_token',
     ];
 
-    /**
-     * Envía la notificación de verificación de correo electrónico personalizada.
-     */
+    protected $casts = [
+        'is_admin' => 'boolean',
+    ];
+
+    public function getIsAdminAttribute($value)
+    {
+        if ((bool) $value) {
+            return true;
+        }
+
+        $role = $this->attributes['role'] ?? null;
+        return is_string($role) && strcasecmp($role, 'Administrador') === 0;
+    }
+    
+    public function partituras()
+    {
+        return $this->hasMany(Partitura::class);
+    }
+
     public function sendEmailVerificationNotification()
     {
         $this->notify(new CustomVerifyEmail);
