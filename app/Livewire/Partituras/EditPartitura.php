@@ -35,49 +35,53 @@ class EditPartitura extends Component
     }
 
     public function update()
-    {
-        if ($this->partitura->user_id !== Auth::id() && !Auth::user()->is_admin) {
-            abort(403);
-        }
+{
 
-        $this->validate([
-            'nombre' => 'required|min:3',
-            'compositor' => 'required',
-            'tipo_partitura_id' => 'required|exists:tipos_partitura,id',
-            'archivo_nuevo' => 'nullable|mimes:pdf|max:10240',
-        ]);
-
-        $datos = [
-            'nombre' => $this->nombre,
-            'compositor' => $this->compositor,
-            'tipo_partitura_id' => $this->tipo_partitura_id,
-            'estante' => $this->estante,
-        ];
-
-        if ($this->archivo_nuevo) {
-            if ($this->partitura->archivo_pdf) {
-                Storage::disk('public')->delete($this->partitura->archivo_pdf);
-            }
-            $datos['archivo_pdf'] = $this->archivo_nuevo->store('partituras', 'public');
-        }
-
-
-        $this->partitura->update($datos);
-
-
-        $usuarioDueño = User::find($this->partitura->user_id);
-
-        if ($usuarioDueño) {
-
-            $usuarioDueño->notify(new PartituraAsignada($this->partitura, 'actualizada'));
-        }
-
-        if (Auth::user()->is_admin && $this->partitura->user_id !== Auth::id()) {
-            return redirect()->route('partituras.index', ['user_id' => $this->partitura->user_id]);
-        }
-
-        return redirect()->route('partituras.index');
+    if ($this->partitura->user_id !== Auth::id() && !Auth::user()->is_admin) {
+        abort(403);
     }
+
+
+    $this->validate([
+        'nombre' => 'required|min:3',
+        'compositor' => 'required',
+        'tipo_partitura_id' => 'required|exists:tipos_partitura,id',
+        'archivo_nuevo' => 'nullable|mimes:pdf|max:10240',
+    ]);
+
+
+    $datos = [
+        'nombre' => $this->nombre,
+        'compositor' => $this->compositor,
+        'tipo_partitura_id' => $this->tipo_partitura_id,
+        'estante' => $this->estante,
+    ];
+
+
+    if ($this->archivo_nuevo) {
+        if ($this->partitura->archivo_pdf) {
+            Storage::disk('public')->delete($this->partitura->archivo_pdf);
+        }
+        $datos['archivo_pdf'] = $this->archivo_nuevo->store('partituras', 'public');
+    }
+
+
+    $this->partitura->update($datos);
+
+
+    $usuarioDueño = User::find($this->partitura->user_id);
+    if ($usuarioDueño) {
+        $usuarioDueño->notify(new PartituraAsignada($this->partitura, 'actualizada'));
+    }
+
+
+$url = (Auth::user()->is_admin && $this->partitura->user_id !== Auth::id())
+        ? route('partituras.index', ['user_id' => $this->partitura->user_id])
+        : route('partituras.index');
+
+    // USAMOS EL MÉTODO PROPIO DE LIVEWIRE
+    return $this->redirect($url);
+}
 
     public function render()
     {

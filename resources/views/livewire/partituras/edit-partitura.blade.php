@@ -59,13 +59,16 @@
                     </div>
 
                     <div class="flex flex-col sm:flex-row justify-between gap-2 sm:gap-4 pt-4 sm:pt-6 border-t border-gray-100 dark:border-gray-700">
-                        <a href="{{ route('partituras.index') }}" class="text-center text-xs font-bold text-gray-400 uppercase px-4 py-2 sm:py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all">
-                            Cancelar
-                        </a>
-                        <button type="submit" class="bg-indigo-600 text-white px-6 sm:px-8 py-2.5 sm:py-3 rounded-lg sm:rounded-xl shadow-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all text-xs sm:text-sm font-bold">
-                            Guardar Cambios
-                        </button>
-                    </div>
+    <button type="button"
+            onclick="window.history.back()"
+            class="text-center text-xs font-bold text-gray-400 uppercase px-4 py-2 sm:py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all focus:outline-none">
+        Cancelar
+    </button>
+
+    <button type="submit" class="bg-indigo-600 text-white px-6 sm:px-8 py-2.5 sm:py-3 rounded-lg sm:rounded-xl shadow-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all text-xs sm:text-sm font-bold">
+        Guardar Cambios
+    </button>
+</div>
                 </form>
             </div>
         </div>

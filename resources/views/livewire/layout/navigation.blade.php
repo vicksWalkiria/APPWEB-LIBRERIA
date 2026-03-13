@@ -199,8 +199,8 @@ $logout = function (Logout $logout) {
         const html = document.documentElement;
 
         const getStoredTheme = () => localStorage.getItem(themeKey);
-        const getPreferredTheme = () => window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' :
-            'light';
+        const getPreferredTheme = () => window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+
         const setTheme = (mode) => {
             const isDark = mode === 'dark';
             html.classList.toggle('dark', isDark);
@@ -225,92 +225,63 @@ $logout = function (Logout $logout) {
             });
         };
 
-        const initTheme = () => {
+        // Función principal que activa todo
+        const initAll = () => {
+            // 1. Cargar el tema
             const stored = getStoredTheme();
             setTheme(stored || getPreferredTheme());
 
-            window.addEventListener('storage', (event) => {
-                if (event.key === themeKey) {
-                    setTheme(event.newValue === 'dark' ? 'dark' : 'light');
-                }
-            });
-        };
-
-        const toggleTheme = () => {
-            const isDark = html.classList.contains('dark');
-            setTheme(isDark ? 'light' : 'dark');
-        };
-
-        const openMobileMenu = () => {
-            const menu = document.getElementById('mobile-menu');
-            const panel = document.getElementById('mobile-menu-panel');
-            const overlay = document.getElementById('mobile-menu-overlay');
-            const button = document.getElementById('mobile-menu-button');
-            if (!menu || !panel || !overlay || !button) return;
-
-            menu.classList.remove('hidden');
-            overlay.classList.remove('hidden');
-            panel.classList.remove('-translate-x-full');
-            panel.classList.add('translate-x-0');
-            button.setAttribute('aria-expanded', 'true');
-            button.querySelector('.menu-open')?.classList.add('hidden');
-            button.querySelector('.menu-close')?.classList.remove('hidden');
-        };
-
-        const closeMobileMenu = () => {
-            const menu = document.getElementById('mobile-menu');
-            const panel = document.getElementById('mobile-menu-panel');
-            const overlay = document.getElementById('mobile-menu-overlay');
-            const button = document.getElementById('mobile-menu-button');
-            if (!menu || !panel || !overlay || !button) return;
-
-            panel.classList.add('-translate-x-full');
-            panel.classList.remove('translate-x-0');
-            overlay.classList.add('hidden');
-            menu.classList.add('hidden');
-            button.setAttribute('aria-expanded', 'false');
-            button.querySelector('.menu-open')?.classList.remove('hidden');
-            button.querySelector('.menu-close')?.classList.add('hidden');
-        };
-
-        document.addEventListener('DOMContentLoaded', () => {
-            initTheme();
-
+            // 2. Escuchar clics en los botones de tema (ahora funciona tras navegar)
             document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
-                btn.addEventListener('click', (event) => {
-                    event.preventDefault();
-                    toggleTheme();
-                });
+                btn.onclick = (e) => {
+                    e.preventDefault();
+                    const isDark = html.classList.contains('dark');
+                    setTheme(isDark ? 'light' : 'dark');
+                };
             });
 
+            // 3. Lógica del menú móvil
             const openBtn = document.getElementById('mobile-menu-button');
             const closeBtn = document.getElementById('mobile-menu-close');
             const overlay = document.getElementById('mobile-menu-overlay');
 
             if (openBtn) {
-                openBtn.addEventListener('click', (event) => {
-                    event.preventDefault();
-                    const expanded = openBtn.getAttribute('aria-expanded') === 'true';
-                    (expanded ? closeMobileMenu : openMobileMenu)();
-                });
+                openBtn.onclick = (e) => {
+                    e.preventDefault();
+                    openMobileMenu();
+                };
             }
+            if (closeBtn) closeBtn.onclick = () => closeMobileMenu();
+            if (overlay) overlay.onclick = () => closeMobileMenu();
+        };
 
-            if (closeBtn) {
-                closeBtn.addEventListener('click', (event) => {
-                    event.preventDefault();
-                    closeMobileMenu();
-                });
-            }
+        // Funciones auxiliares del menú
+        const openMobileMenu = () => {
+            const menu = document.getElementById('mobile-menu');
+            const panel = document.getElementById('mobile-menu-panel');
+            const overlay = document.getElementById('mobile-menu-overlay');
+            if (!menu) return;
+            menu.classList.remove('hidden');
+            overlay.classList.remove('hidden');
+            panel.classList.remove('-translate-x-full');
+            panel.classList.add('translate-x-0');
+        };
 
-            if (overlay) {
-                overlay.addEventListener('click', () => closeMobileMenu());
-            }
+        const closeMobileMenu = () => {
+            const panel = document.getElementById('mobile-menu-panel');
+            const overlay = document.getElementById('mobile-menu-overlay');
+            const menu = document.getElementById('mobile-menu');
+            if (!panel) return;
+            panel.classList.add('-translate-x-full');
+            panel.classList.remove('translate-x-0');
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+                menu.classList.add('hidden');
+            }, 200);
+        };
 
-            document.addEventListener('keydown', (event) => {
-                if (event.key === 'Escape') {
-                    closeMobileMenu();
-                }
-            });
-        });
+        // LA CLAVE: Ejecutar al cargar Y al navegar con Livewire
+        document.addEventListener('DOMContentLoaded', initAll);
+        document.addEventListener('livewire:navigated', initAll);
     })();
 </script>

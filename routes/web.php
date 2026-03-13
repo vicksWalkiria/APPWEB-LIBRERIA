@@ -11,7 +11,7 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
-Route::get('/biblioteca/{user?}', Index::class)->middleware(['auth'])->name('partituras.index');
+Route::get('/biblioteca', Index::class)->middleware(['auth'])->name('partituras.index');
 
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])
