@@ -59,38 +59,42 @@ public function mount()
     }
 
     #[Layout('layouts.app')]
-    public function render()
-    {
-        $query = Partitura::with('tipo');
+public function render()
+{
+    // Leer siempre el user_id de la URL si existe
+    $idUrl = request()->query('user_id');
 
-        // Usamos el filtro de usuario
-        $idAMostrar = $this->userIdFilter ?: auth()->id();
-        $query->where('user_id', $idAMostrar);
-
-        // Buscador
-        $query->where(function($q) {
-            $q->where('nombre', 'like', '%' . $this->search . '%')
-              ->orWhere('compositor', 'like', '%' . $this->search . '%')
-              ->orWhere('estante', 'like', '%' . $this->search . '%');
-        });
-
-        // Filtro por tipo
-        if ($this->filtroTipo) {
-            $query->whereHas('tipo', function($q) {
-                $q->where('nombre', $this->filtroTipo);
-            });
-        }
-
-        // Filtro favoritas
-        if ($this->soloFavoritas) {
-            $query->where('is_favorite', true);
-        }
-
-        return view('livewire.partituras.index', [
-            'partituras' => $query->latest()->paginate(12),
-            'tipos' => TipoPartitura::all(),
-        ]);
+    if ($idUrl) {
+        $this->userIdFilter = $idUrl;
     }
+
+    $query = Partitura::with('tipo');
+
+    $idAMostrar = $this->userIdFilter ?: auth()->id();
+    $query->where('user_id', $idAMostrar);
+
+    // Buscador
+    $query->where(function($q) {
+        $q->where('nombre', 'like', '%' . $this->search . '%')
+          ->orWhere('compositor', 'like', '%' . $this->search . '%')
+          ->orWhere('estante', 'like', '%' . $this->search . '%');
+    });
+
+    if ($this->filtroTipo) {
+        $query->whereHas('tipo', function($q) {
+            $q->where('nombre', $this->filtroTipo);
+        });
+    }
+
+    if ($this->soloFavoritas) {
+        $query->where('is_favorite', true);
+    }
+
+    return view('livewire.partituras.index', [
+        'partituras' => $query->latest()->paginate(12),
+        'tipos' => TipoPartitura::all(),
+    ]);
+}
 
     public function guardar()
     {
