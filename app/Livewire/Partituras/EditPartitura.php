@@ -75,12 +75,13 @@ class EditPartitura extends Component
     }
 
 
-$url = (Auth::user()->is_admin && $this->partitura->user_id !== Auth::id())
-        ? route('partituras.index', ['user_id' => $this->partitura->user_id])
-        : route('partituras.index');
+if (Auth::user()->is_admin && $this->partitura->user_id !== Auth::id()) {
+    $url = '/biblioteca?user_id=' . $this->partitura->user_id;
+} else {
+    $url = '/biblioteca';
+}
 
-    // USAMOS EL MÉTODO PROPIO DE LIVEWIRE
-    return $this->redirect($url);
+return redirect()->to($url);
 }
 
     public function render()

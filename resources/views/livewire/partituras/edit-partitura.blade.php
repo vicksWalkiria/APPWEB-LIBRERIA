@@ -65,7 +65,8 @@
         Cancelar
     </button>
 
-    <button type="submit" class="bg-indigo-600 text-white px-6 sm:px-8 py-2.5 sm:py-3 rounded-lg sm:rounded-xl shadow-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all text-xs sm:text-sm font-bold">
+    <button type="submit"
+    class="bg-indigo-600 text-white px-6 sm:px-8 py-2.5 sm:py-3 rounded-lg sm:rounded-xl shadow-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all text-xs sm:text-sm font-bold">
         Guardar Cambios
     </button>
 </div>
