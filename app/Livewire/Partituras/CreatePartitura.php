@@ -11,6 +11,11 @@ use Illuminate\Support\Facades\Auth;
 
 class CreatePartitura extends Component
 {
+    // Método para compatibilidad con tests y vistas antiguas
+    public function guardar()
+    {
+        return $this->save();
+    }
     use WithFileUploads;
 
 
