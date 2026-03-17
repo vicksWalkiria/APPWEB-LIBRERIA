@@ -14,9 +14,20 @@ class UserManagement extends Component
     public $search = '';
     public $filterRole = ''; // '' = todos, 1 = admin, 0 = normal
 
+    // VARIABLES PARA EL MODAL
+    public $confirmingUserDeletion = false;
+    public $userToDeleteId = null;
+
     // Resetear la paginación
     public function updatingSearch() { $this->resetPage(); }
     public function updatingFilterRole() { $this->resetPage(); }
+
+    // Función para abrir el modal y preparar el ID
+    public function confirmUserDeletion($userId)
+    {
+        $this->userToDeleteId = $userId;
+        $this->confirmingUserDeletion = true;
+    }
 
     public function toggleAdmin($userId)
     {
@@ -34,16 +45,23 @@ class UserManagement extends Component
         session()->flash('message', 'Rol de usuario actualizado con éxito.');
     }
 
-    public function deleteUser($userId)
+    public function deleteUser()
     {
-        $user = User::findOrFail($userId);
+        if (!$this->userToDeleteId) return;
+
+        $user = User::findOrFail($this->userToDeleteId);
 
         if ($user->id === auth()->id()) {
             session()->flash('error', 'No puedes eliminar tu propia cuenta.');
+            $this->confirmingUserDeletion = false;
             return;
         }
 
         $user->delete();
+
+        $this->confirmingUserDeletion = false;
+        $this->userToDeleteId = null;
+
         session()->flash('message', 'Usuario eliminado correctamente.');
     }
 

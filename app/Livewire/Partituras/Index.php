@@ -1,6 +1,6 @@
 <?php
 namespace App\Livewire\Partituras;
-
+use App\Notifications\PartituraAsignada;
 use Livewire\Component;
 use Livewire\WithPagination;
 use Livewire\WithFileUploads;
@@ -122,10 +122,16 @@ public function render()
             }
 
             $partitura->update($datos);
+
+            // NOTIFICACIÓN DE ACTUALIZACIÓN
+            if ($partitura->user) {
+                $partitura->user->notify(new PartituraAsignada($partitura, 'actualizada'));
+            }
+
             session()->flash('message', '¡Partitura actualizada!');
         } else {
             $rutaPdf = $this->archivo_pdf->store('partituras', 'public');
-            Partitura::create([
+            $partitura = Partitura::create([
                 'nombre'    => $this->nombre,
                 'compositor' => $this->compositor,
                 'estante'   => $this->estante,
@@ -133,6 +139,12 @@ public function render()
                 'user_id' => $this->userIdFilter ?: auth()->id(),
                 'tipo_partitura_id' => $this->tipo_partitura_id,
             ]);
+
+            // NOTIFICACIÓN DE CREACIÓN
+            if ($partitura->user) {
+                $partitura->user->notify(new PartituraAsignada($partitura, 'creada'));
+            }
+
             session()->flash('message', '¡Partitura añadida!');
         }
 
@@ -162,11 +174,20 @@ public function render()
     public function delete($id)
     {
         $partitura = Partitura::findOrFail($id);
+
         if ($partitura->user_id === auth()->id() || auth()->user()->is_admin) {
+
+            // NOTIFICACIÓN DE ELIMINACIÓN (Antes de borrarla)
+            if ($partitura->user) {
+                $partitura->user->notify(new PartituraAsignada($partitura, 'eliminada'));
+            }
+
             if ($partitura->archivo_pdf) {
                 Storage::disk('public')->delete($partitura->archivo_pdf);
             }
             $partitura->delete();
+
+            session()->flash('message', '¡Partitura eliminada correctamente!');
         }
     }
 }

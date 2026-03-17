@@ -76,9 +76,7 @@ class CreatePartitura extends Component
     session()->flash('message', 'Partitura guardada correctamente.');
 
 
-    return redirect()->route('partituras.index', [
-    'user_id' => $idDestino
-]);
+    return redirect()->to('/biblioteca?user_id=' . $idDestino . '&page=1');
 }
 
     public function render()

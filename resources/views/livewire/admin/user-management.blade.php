@@ -101,7 +101,7 @@
                                     <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                                         <div class="flex justify-end gap-2">
                                             <button wire:click="viewUserPartituras({{ $user->id }})"
-                                                title="Ver partituras de este usuario"
+                                                title="Ver partituras"
                                                 class="p-2 text-gray-400 hover:text-green-500 transition-colors">
                                                 <svg class="w-5 h-5" fill="none" stroke="currentColor"
                                                     viewBox="0 0 24 24">
@@ -112,9 +112,10 @@
                                                         d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                                                 </svg>
                                             </button>
+
                                             <button wire:click="toggleAdmin({{ $user->id }})"
                                                 title="Cambiar permisos"
-                                                class="p-2 text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                                                class="p-2 text-gray-400 hover:text-indigo-600 transition-colors">
                                                 <svg class="w-5 h-5" fill="none" stroke="currentColor"
                                                     viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -123,8 +124,7 @@
                                                 </svg>
                                             </button>
 
-                                            <button wire:click="deleteUser({{ $user->id }})"
-                                                wire:confirm="¿Estás seguro de que deseas eliminar a este usuario? Esta acción no se puede deshacer."
+                                            <button wire:click="confirmUserDeletion({{ $user->id }})"
                                                 title="Eliminar usuario"
                                                 class="p-2 text-gray-400 hover:text-red-600 transition-colors">
                                                 <svg class="w-5 h-5" fill="none" stroke="currentColor"
@@ -148,4 +148,13 @@
             </div>
         </div>
     </div>
+    <x-confirm-modal wire:model="confirmingUserDeletion" confirmAction="deleteUser">
+        <x-slot name="title">
+            Eliminar Usuario
+        </x-slot>
+
+        ¿Estás seguro de que deseas eliminar a este usuario? Esta acción es permanente y borrará todas sus partituras y
+        datos asociados.
+    </x-confirm-modal>
+</div>
 </div>

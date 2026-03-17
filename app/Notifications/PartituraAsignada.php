@@ -47,21 +47,28 @@ class PartituraAsignada extends Notification
     }
 
     public function toArray($notifiable)
-    {
+{
+    // Lógica para el título
+    $titulo = match($this->tipo) {
+        'creada' => 'Nueva partitura disponible',
+        'actualizada' => 'Partitura actualizada',
+        'eliminada' => 'Partitura eliminada',
+        default => 'Aviso de partitura',
+    };
 
-        $titulo = $this->tipo === 'creada'
-            ? 'Nueva partitura disponible'
-            : 'Partitura actualizada';
+    // Lógica para el texto
+    $texto = match($this->tipo) {
+        'creada' => "Se ha añadido: {$this->partitura->nombre}",
+        'actualizada' => "Se ha modificado: {$this->partitura->nombre}",
+        'eliminada' => "Se ha eliminado la partitura: {$this->partitura->nombre}",
+        default => "Hay cambios en: {$this->partitura->nombre}",
+    };
 
-        $texto = $this->tipo === 'creada'
-            ? "Se ha añadido: {$this->partitura->nombre}"
-            : "Se ha modificado: {$this->partitura->nombre}";
-
-        return [
-            'partitura_id' => $this->partitura->id,
-            'titulo' => $titulo,
-            'mensaje' => $texto,
-            'url' => route('partituras.index'),
-        ];
-    }
+    return [
+        'partitura_id' => $this->partitura->id,
+        'titulo' => $titulo,
+        'mensaje' => $texto,
+        'url' => $this->tipo === 'eliminada' ? '#' : route('partituras.index'),
+    ];
+}
 }

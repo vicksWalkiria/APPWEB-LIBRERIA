@@ -10,14 +10,13 @@ class CustomVerifyEmail extends VerifyEmail
 {
     public function toMail($notifiable) {
     $verificationUrl = $this->verificationUrl($notifiable);
-    $logoUrl = config('app.url') . '/img/logo.png';
+    $logoUrl = config('app.url') . '';
 
     return (new MailMessage)
         ->subject('Confirma tu cuenta en Harpix')
         ->view('emails.verify-email', [
             'user' => $notifiable,
             'verificationUrl' => $verificationUrl,
-            'logoUrl' => $logoUrl,
         ]);
 }
 }
