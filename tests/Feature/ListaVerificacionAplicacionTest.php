@@ -117,7 +117,7 @@ test('index elimina la partitura del usuario y su pdf', function () {
     $this->actingAs($user);
 
     Livewire::test(Index::class)
-        ->call('deletePartitura', $partitura->id)
+        ->call('delete', $partitura->id)
         ->assertSet('confirmingDelete', false);
 
     $this->assertDatabaseMissing('partituras', ['id' => $partitura->id]);
@@ -150,7 +150,7 @@ test('create component guarda partitura y sube pdf', function () {
         ->set('estante', 'D-4')
         ->set('archivo_pdf', $pdf)
         ->call('guardar')
-        ->assertRedirect(route('partituras.index'));
+        ->assertRedirectContains('/biblioteca');
 
     $partitura = Partitura::where('nombre', 'Nueva Obra')->first();
     $this->assertNotNull($partitura);
@@ -179,7 +179,7 @@ test('edit component actualiza sin reemplazar pdf si no se envia uno nuevo', fun
         ->set('nombre', 'Revisada')
         ->set('compositor', 'Autora Dos')
         ->call('update')
-        ->assertRedirect(route('partituras.index'));
+        ->assertRedirectContains('/biblioteca');
 
     $partitura->refresh();
     expect($partitura->archivo_pdf)->toBe($oldPath);
@@ -209,7 +209,7 @@ test('edit component reemplaza el pdf y borra el anterior', function () {
     Livewire::test(EditPartitura::class, ['partitura' => $partitura])
         ->set('archivo_nuevo', $nuevoPdf)
         ->call('update')
-        ->assertRedirect(route('partituras.index'));
+        ->assertRedirectContains('/biblioteca');
 
     $partitura->refresh();
     Storage::disk('public')->assertMissing($oldPath);
