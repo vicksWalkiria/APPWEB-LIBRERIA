@@ -82,7 +82,7 @@ class CreatePartitura extends Component
     public function render()
     {
         return view('livewire.partituras.create-partitura', [
-            'tipos' => \App\Models\TipoPartitura::allWithDefaults()
+            'tipos_db' => \App\Models\TipoPartitura::allWithDefaults()
         ]);
     }
 }

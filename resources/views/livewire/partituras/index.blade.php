@@ -99,7 +99,7 @@
 
                                     <div
                                         class="flex flex-wrap items-center gap-2 pt-3 border-t border-gray-100 dark:border-gray-600">
-                                        <a href="{{ route('partituras.pdf', $partitura->id) }}" target="_blank"
+                                        <a href="{{ asset('storage/' . $partitura->archivo) }}" target="_blank"
                                             class="flex-1 inline-flex justify-center items-center px-3 py-2 text-xs font-bold rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 transition-all">
                                             PDF
                                         </a>
