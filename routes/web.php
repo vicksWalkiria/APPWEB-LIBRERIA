@@ -53,15 +53,3 @@ Route::get('users/{user}/edit', function (\App\Models\User $user) {
 })->middleware(['auth'])->name('users.edit');
 
 require __DIR__.'/auth.php';
-
-//TEST MAIL
-use Illuminate\Support\Facades\Mail;
-
-Route::get('/test-mail', function () {
-    Mail::raw('Esto es una prueba de correo', function ($message) {
-        $message->to('test@test.com')
-                ->subject('Prueba Mailtrap');
-    });
-
-    return 'Correo enviado';
-});

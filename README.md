@@ -1,59 +1,133 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <img src="public/logo.svg" width="120" alt="HARPIX Logo">
 </p>
 
-## About Laravel
+<h1 align="center">HARPIX — Librería Web de Partituras Musicales</h1>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+<p align="center">
+  Aplicación web full-stack para gestionar, organizar, asignar y compartir partituras musicales para bandas, agrupaciones y escuelas de música.
+</p>
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+<p align="center">
+  <a href="https://music.walkiriaapps.com"><img src="https://img.shields.io/badge/Demo-music.walkiriaapps.com-2563eb?style=flat-square" alt="Demo"></a>
+  <img src="https://img.shields.io/badge/Laravel-12-FF2D20?style=flat-square&logo=laravel&logoColor=white" alt="Laravel 12">
+  <img src="https://img.shields.io/badge/Livewire-3%20%2B%20Volt-FB70A9?style=flat-square&logo=livewire&logoColor=white" alt="Livewire 3">
+  <img src="https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP 8.2+">
+  <img src="https://img.shields.io/badge/License-MIT-10b981?style=flat-square" alt="MIT License">
+  <img src="https://img.shields.io/badge/PRs-Bienvenidos-16a34a?style=flat-square" alt="PRs Bienvenidos">
+</p>
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Funcionalidades principales
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- **Biblioteca de partituras (`/biblioteca`):** listado paginado, búsqueda, filtrado por tipo de partitura, creación, edición y borrado con modales de confirmación en tiempo real mediante **Livewire 3**.
+- **Gestión de usuarios y roles (`/users`):** panel de administración para crear/editar usuarios y gestionar permisos de administrador (`is_admin`).
+- **Notificaciones por correo:** verificación de email personalizada y aviso automático por correo cuando se asigna una partitura a un músico.
+- **Autenticación y perfil:** registro, login, recuperación de contraseña y gestión de perfil con **Laravel Breeze + Livewire Volt** (interfaz en español).
+- **API REST protegida con Sanctum (`/api`):** endpoints autenticados mediante token Bearer para integrar apps móviles o clientes externos.
+- **Suite de tests automatizados:** tests de características y API con **Pest 3** y pipeline de integración continua en **GitHub Actions**, además de script de pruebas de carga con **k6** (`k6-partituras.js`).
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## Stack tecnológico
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+| Capa | Tecnología |
+| :--- | :--- |
+| **Backend** | PHP 8.2+, Laravel 12, Laravel Sanctum 4 |
+| **Frontend reactivo** | Livewire 3, Livewire Volt, Blade |
+| **Estilos & Build** | Tailwind CSS, Vite 7 |
+| **Base de datos** | SQLite (por defecto en local) / MySQL / MariaDB |
+| **Testing & CI** | Pest 3, PHPUnit, GitHub Actions, k6 |
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Instalación en local
 
-## Contributing
+### Requisitos previos
+- PHP `>= 8.2` con extensiones estándar de Laravel (`pdo_sqlite` o `pdo_mysql`, `mbstring`, `xml`, `fileinfo`)
+- [Composer](https://getcomposer.org/)
+- [Node.js](https://nodejs.org/) `>= 18` y `npm`
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Pasos
 
-## Code of Conduct
+```bash
+# 1. Clonar el repositorio
+git clone https://github.com/vicksWalkiria/APPWEB-LIBRERIA.git
+cd APPWEB-LIBRERIA
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# 2. Instalar dependencias PHP y JS
+composer install
+npm install
 
-## Security Vulnerabilities
+# 3. Configurar el entorno
+cp .env.example .env
+php artisan key:generate
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# 4. Crear la base de datos SQLite y ejecutar migraciones
+touch database/database.sqlite
+php artisan migrate
+php artisan storage:link
 
-## License
+# 5. Compilar assets y arrancar el servidor
+npm run build
+php artisan serve
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Para desarrollo con recarga en vivo (servidor PHP, colas, logs y Vite simultáneos):
+
+```bash
+composer run dev
+```
+
+---
+
+## Ejecutar tests
+
+```bash
+# Asegúrate de haber compilado los assets antes si es la primera vez
+npm run build
+
+# Ejecutar toda la suite con Pest
+php artisan test
+```
+
+---
+
+## Endpoints principales de la API REST
+
+Todas las rutas bajo `/api` (excepto `/api/login`) requieren cabecera `Authorization: Bearer <token>` generada con Laravel Sanctum:
+
+| Método | Ruta | Descripción |
+| :--- | :--- | :--- |
+| `POST` | `/api/login` | Iniciar sesión y obtener token Sanctum |
+| `GET` | `/api/user` | Obtener datos del usuario autenticado |
+| `POST` | `/api/logout` | Revocar token actual |
+| `GET` | `/api/partituras` | Listar partituras |
+| `POST` | `/api/partituras` | Crear partitura |
+| `GET` | `/api/partituras/{id}` | Ver detalle de una partitura |
+| `PUT/PATCH` | `/api/partituras/{id}` | Actualizar partitura |
+| `DELETE` | `/api/partituras/{id}` | Eliminar partitura |
+
+---
+
+## Colaboraciones y contribuciones
+
+**¡Aceptamos colaboraciones!** Cualquier mejora, corrección de bugs, nueva funcionalidad, mejora de diseño, traducción o test es más que bienvenida.
+
+Si quieres contribuir:
+1. Haz un **fork** del repositorio.
+2. Crea una rama descriptiva desde `main`:
+   ```bash
+   git checkout -b feature/mi-mejora
+   ```
+3. Realiza tus cambios y asegúrate de que los tests pasan (`php artisan test`).
+4. Haz commit y abre un **Pull Request** explicando qué aporta el cambio.
+
+También puedes abrir un **Issue** para reportar fallos o proponer ideas antes de empezar a programar.
+
+---
+
+## Licencia
+
+Este proyecto se distribuye bajo la licencia [MIT](LICENSE).
